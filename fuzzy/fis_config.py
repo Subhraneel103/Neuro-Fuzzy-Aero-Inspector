@@ -47,11 +47,11 @@ def build_fis() -> ctrl.ControlSystemSimulation:
     texture = ctrl.Antecedent(np.arange(0.0, 1.01, 0.01), "texture")
 
     # CNN confidence membership functions
-    # Low:    trapezoidal — peaks at 0, fades out by 0.5
-    # Medium: triangular  — centered at 0.5
-    # High:   trapezoidal — rises from 0.5, peaks at 1.0
-    confidence["low"] = fuzz.trapmf(confidence.universe, [0.0, 0.0, 0.25, 0.50])
-    confidence["medium"] = fuzz.trimf(confidence.universe, [0.30, 0.50, 0.70])
+    # Low:    trapezoidal -- peaks at 0, extends to 0.30, fades out by 0.50
+    # Medium: triangular  -- centered at 0.50, spans [0.35, 0.65]
+    # High:   trapezoidal -- rises from 0.50, peaks at 1.0
+    confidence["low"] = fuzz.trapmf(confidence.universe, [0.0, 0.0, 0.30, 0.50])
+    confidence["medium"] = fuzz.trimf(confidence.universe, [0.35, 0.50, 0.65])
     confidence["high"] = fuzz.trapmf(confidence.universe, [0.50, 0.75, 1.0, 1.0])
 
     # Texture variance membership functions
@@ -65,8 +65,8 @@ def build_fis() -> ctrl.ControlSystemSimulation:
     # ------------------------------------------------------------------ #
     severity = ctrl.Consequent(np.arange(0.0, 101.0, 1.0), "severity", defuzzify_method="centroid")
 
-    severity["benign"] = fuzz.trapmf(severity.universe, [0.0, 0.0, 20.0, 35.0])
-    severity["ambiguous"] = fuzz.trimf(severity.universe, [25.0, 50.0, 75.0])
+    severity["benign"] = fuzz.trapmf(severity.universe, [0.0, 0.0, 25.0, 40.0])
+    severity["ambiguous"] = fuzz.trimf(severity.universe, [30.0, 50.0, 70.0])
     severity["critical"] = fuzz.trapmf(severity.universe, [65.0, 80.0, 100.0, 100.0])
 
     # ------------------------------------------------------------------ #
@@ -107,8 +107,8 @@ def get_membership_values(confidence_val: float, texture_val: float) -> dict:
     conf_universe = np.arange(0.0, 1.01, 0.01)
     tex_universe = np.arange(0.0, 1.01, 0.01)
 
-    conf_low = fuzz.trapmf(conf_universe, [0.0, 0.0, 0.25, 0.50])
-    conf_med = fuzz.trimf(conf_universe, [0.30, 0.50, 0.70])
+    conf_low = fuzz.trapmf(conf_universe, [0.0, 0.0, 0.30, 0.50])
+    conf_med = fuzz.trimf(conf_universe, [0.35, 0.50, 0.65])
     conf_high = fuzz.trapmf(conf_universe, [0.50, 0.75, 1.0, 1.0])
     tex_low = fuzz.trapmf(tex_universe, [0.0, 0.0, 0.25, 0.50])
     tex_high = fuzz.trapmf(tex_universe, [0.40, 0.65, 1.0, 1.0])
