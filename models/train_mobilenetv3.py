@@ -215,6 +215,7 @@ def train(args):
         output_names=["logits"],
         dynamic_axes={"image": {0: "batch_size"}, "logits": {0: "batch_size"}},
         opset_version=17,
+        dynamo=False,
     )
     model_size_mb = round(onnx_path.stat().st_size / 1e6, 2)
     log.info(f"   ONNX exported: {onnx_path} ({model_size_mb} MB)")
