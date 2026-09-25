@@ -1,0 +1,1672 @@
+{
+  "baseline": {
+    "pipeline": "Baseline",
+    "accuracy": 0.7438,
+    "precision_defect": 0.7241,
+    "recall_defect": 0.7875,
+    "f1_defect": 0.7545,
+    "false_positive_rate": 0.3,
+    "false_negative_rate": 0.2125,
+    "true_positives": 63,
+    "true_negatives": 56,
+    "false_positives": 24,
+    "false_negatives": 17,
+    "confusion_matrix": [
+      [
+        56,
+        24
+      ],
+      [
+        17,
+        63
+      ]
+    ]
+  },
+  "hybrid": {
+    "pipeline": "Hybrid",
+    "accuracy": 0.7188,
+    "precision_defect": 0.6606,
+    "recall_defect": 0.9,
+    "f1_defect": 0.7619,
+    "false_positive_rate": 0.4625,
+    "false_negative_rate": 0.1,
+    "true_positives": 72,
+    "true_negatives": 43,
+    "false_positives": 37,
+    "false_negatives": 8,
+    "confusion_matrix": [
+      [
+        43,
+        37
+      ],
+      [
+        8,
+        72
+      ]
+    ]
+  },
+  "triage": {
+    "total_images": 160,
+    "green_count": 51,
+    "yellow_count": 71,
+    "red_count": 38,
+    "auto_clear_pct": 31.9,
+    "human_review_pct": 44.4,
+    "escalation_pct": 23.8,
+    "escalation_catch_rate": 0.9,
+    "auto_clear_correct": 43,
+    "auto_clear_missed_defects": 8,
+    "auto_clear_safety_rate": 0.8431
+  },
+  "edge": {
+    "n_samples": 20,
+    "cnn_only_avg_ms": 1.4,
+    "cnn_only_p95_ms": 1.7,
+    "full_pipeline_avg_ms": 3.0,
+    "full_pipeline_p95_ms": 3.9,
+    "throughput_images_per_min": 20117.0,
+    "model_size_mb": 6.09
+  },
+  "per_image": [
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_benign_IMG_2627_003.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.5648,
+      "texture_variance": 0.2013,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_benign_IMG_2627_005.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.1473,
+      "texture_variance": 0.3959,
+      "triage_label": "GREEN",
+      "severity_score": 18.48,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_benign_IMG_2627_013.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.3224,
+      "texture_variance": 0.3409,
+      "triage_label": "GREEN",
+      "severity_score": 17.72,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_benign_IMG_2627_015.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.2893,
+      "texture_variance": 0.0774,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_benign_IMG_2627_016.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.2335,
+      "texture_variance": 0.1148,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_benign_IMG_2627_024.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.1657,
+      "texture_variance": 0.0932,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_benign_IMG_2627_025.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.1488,
+      "texture_variance": 0.1492,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_benign_IMG_2627_028.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.1194,
+      "texture_variance": 0.2588,
+      "triage_label": "GREEN",
+      "severity_score": 16.65,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_benign_IMG_2637_002.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.6353,
+      "texture_variance": 0.4358,
+      "triage_label": "YELLOW",
+      "severity_score": 61.46,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_benign_IMG_2638_002.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.4668,
+      "texture_variance": 0.3788,
+      "triage_label": "YELLOW",
+      "severity_score": 42.6,
+      "baseline_pred": 0,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_benign_IMG_2638_004.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.3717,
+      "texture_variance": 0.1908,
+      "triage_label": "GREEN",
+      "severity_score": 23.46,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_benign_IMG_2640_003.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.713,
+      "texture_variance": 0.2542,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_benign_IMG_2640_008.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.3747,
+      "texture_variance": 0.145,
+      "triage_label": "GREEN",
+      "severity_score": 24.22,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_benign_IMG_2698_000.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.5577,
+      "texture_variance": 0.2589,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_benign_IMG_2699_000.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.7878,
+      "texture_variance": 0.2012,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_benign_IMG_2699_003.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.7594,
+      "texture_variance": 0.2202,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_benign_IMG_2699_006.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.8109,
+      "texture_variance": 0.2156,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_benign_IMG_2699_007.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.8898,
+      "texture_variance": 0.3462,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_benign_IMG_2701_005.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.7936,
+      "texture_variance": 0.6783,
+      "triage_label": "RED",
+      "severity_score": 85.91,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_benign_IMG_2703_000.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.9256,
+      "texture_variance": 0.7496,
+      "triage_label": "RED",
+      "severity_score": 85.91,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_benign_IMG_2703_001.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.9348,
+      "texture_variance": 0.8251,
+      "triage_label": "RED",
+      "severity_score": 85.91,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_benign_IMG_2703_003.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.8927,
+      "texture_variance": 0.8403,
+      "triage_label": "RED",
+      "severity_score": 85.91,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_benign_IMG_2703_006.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.9426,
+      "texture_variance": 0.245,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_benign_IMG_2703_008.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.8282,
+      "texture_variance": 0.2084,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_benign_IMG_2705_002.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.864,
+      "texture_variance": 1.0,
+      "triage_label": "RED",
+      "severity_score": 85.91,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_benign_IMG_2705_007.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.7103,
+      "texture_variance": 0.4031,
+      "triage_label": "YELLOW",
+      "severity_score": 51.03,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_train_benign_IMG_2625_052.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.2637,
+      "texture_variance": 0.091,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_train_benign_IMG_2626_057.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.282,
+      "texture_variance": 0.7931,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 0,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_train_benign_IMG_2626_060.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.1393,
+      "texture_variance": 0.3413,
+      "triage_label": "GREEN",
+      "severity_score": 17.73,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_train_benign_IMG_2629_063.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.2425,
+      "texture_variance": 0.2794,
+      "triage_label": "GREEN",
+      "severity_score": 16.91,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_train_benign_IMG_2629_064.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.1113,
+      "texture_variance": 0.0803,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_train_benign_IMG_2629_065.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.2168,
+      "texture_variance": 0.349,
+      "triage_label": "GREEN",
+      "severity_score": 17.83,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_train_benign_IMG_2632_083.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.0889,
+      "texture_variance": 0.1002,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_train_benign_IMG_2635_086.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.2474,
+      "texture_variance": 0.0926,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_train_benign_IMG_2635_090.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.4947,
+      "texture_variance": 0.3846,
+      "triage_label": "YELLOW",
+      "severity_score": 48.65,
+      "baseline_pred": 0,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_train_benign_IMG_2635_091.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.1547,
+      "texture_variance": 0.1142,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_train_benign_IMG_2636_094.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.4757,
+      "texture_variance": 0.1291,
+      "triage_label": "YELLOW",
+      "severity_score": 44.38,
+      "baseline_pred": 0,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_train_benign_IMG_2645_104.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.1996,
+      "texture_variance": 0.1086,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_train_benign_IMG_2645_105.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.2448,
+      "texture_variance": 0.5304,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 0,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_train_benign_IMG_2647_117.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.1906,
+      "texture_variance": 0.2513,
+      "triage_label": "GREEN",
+      "severity_score": 16.56,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_train_benign_IMG_2647_120.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.2925,
+      "texture_variance": 0.5861,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 0,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_train_benign_IMG_2649_127.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.228,
+      "texture_variance": 0.1074,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_train_benign_IMG_2650_132.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.2895,
+      "texture_variance": 1.0,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 0,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_train_benign_IMG_2653_140.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.1618,
+      "texture_variance": 0.1043,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_train_benign_IMG_2653_142.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.0923,
+      "texture_variance": 0.1332,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_train_benign_IMG_2653_145.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.5369,
+      "texture_variance": 0.0875,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_train_benign_IMG_2654_149.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.0496,
+      "texture_variance": 0.0722,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_train_benign_IMG_2655_152.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.0532,
+      "texture_variance": 0.0684,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_train_benign_IMG_2655_154.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.1476,
+      "texture_variance": 0.1663,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_train_benign_IMG_2655_155.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.0643,
+      "texture_variance": 0.0715,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_train_benign_IMG_2656_159.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.1338,
+      "texture_variance": 0.4574,
+      "triage_label": "YELLOW",
+      "severity_score": 36.36,
+      "baseline_pred": 0,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_train_benign_IMG_2658_172.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.284,
+      "texture_variance": 0.2184,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_train_benign_IMG_2658_173.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.0935,
+      "texture_variance": 0.0832,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_train_benign_IMG_2658_174.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.6054,
+      "texture_variance": 0.5071,
+      "triage_label": "YELLOW",
+      "severity_score": 69.44,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_train_benign_IMG_2660_177.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.2233,
+      "texture_variance": 0.565,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 0,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_train_benign_IMG_2660_178.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.0314,
+      "texture_variance": 0.1051,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_train_benign_IMG_2660_179.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.1233,
+      "texture_variance": 0.2168,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_train_benign_IMG_2661_182.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.1711,
+      "texture_variance": 0.0726,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_train_benign_IMG_2661_185.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.0314,
+      "texture_variance": 0.065,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_train_benign_IMG_2663_188.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.0456,
+      "texture_variance": 0.0736,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_train_benign_IMG_2664_195.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.0883,
+      "texture_variance": 0.7167,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 0,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_train_benign_IMG_2664_196.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.098,
+      "texture_variance": 0.1327,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_train_benign_IMG_2665_204.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.2784,
+      "texture_variance": 0.165,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_train_benign_IMG_2667_208.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.1107,
+      "texture_variance": 0.2321,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_train_benign_IMG_2670_225.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.5031,
+      "texture_variance": 0.3679,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_train_benign_IMG_2671_230.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.109,
+      "texture_variance": 0.0886,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_train_benign_IMG_2671_234.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.1577,
+      "texture_variance": 0.1705,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_train_benign_IMG_2674_245.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.4681,
+      "texture_variance": 0.1208,
+      "triage_label": "YELLOW",
+      "severity_score": 42.86,
+      "baseline_pred": 0,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_train_benign_IMG_2674_246.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.4461,
+      "texture_variance": 0.2518,
+      "triage_label": "YELLOW",
+      "severity_score": 38.7,
+      "baseline_pred": 0,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_train_benign_IMG_2675_251.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.3602,
+      "texture_variance": 0.1188,
+      "triage_label": "GREEN",
+      "severity_score": 20.36,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_train_benign_IMG_2676_259.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.8231,
+      "texture_variance": 0.1383,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_train_benign_IMG_2678_261.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.3211,
+      "texture_variance": 0.3304,
+      "triage_label": "GREEN",
+      "severity_score": 17.58,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_train_benign_IMG_2678_265.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.5116,
+      "texture_variance": 0.1397,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_train_benign_IMG_2679_267.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.2615,
+      "texture_variance": 0.115,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_train_benign_IMG_2680_272.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.2526,
+      "texture_variance": 0.103,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_train_benign_IMG_2680_276.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.7032,
+      "texture_variance": 0.2744,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_train_benign_IMG_2682_278.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.3562,
+      "texture_variance": 0.1103,
+      "triage_label": "GREEN",
+      "severity_score": 19.22,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_train_benign_IMG_2682_280.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.4566,
+      "texture_variance": 0.143,
+      "triage_label": "YELLOW",
+      "severity_score": 40.66,
+      "baseline_pred": 0,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_train_benign_IMG_2684_294.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.7926,
+      "texture_variance": 0.2055,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\benign\\aircraft_train_benign_IMG_2685_297.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.6206,
+      "texture_variance": 0.2527,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2627_010.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.6359,
+      "texture_variance": 0.9435,
+      "triage_label": "RED",
+      "severity_score": 78.58,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2637_001.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.4411,
+      "texture_variance": 0.5175,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 0,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2637_007.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.4776,
+      "texture_variance": 0.1828,
+      "triage_label": "YELLOW",
+      "severity_score": 44.78,
+      "baseline_pred": 0,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2637_008.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.2085,
+      "texture_variance": 0.1911,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2637_016.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.2041,
+      "texture_variance": 0.2269,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2637_019.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.2999,
+      "texture_variance": 0.1144,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2637_020.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.482,
+      "texture_variance": 0.1948,
+      "triage_label": "YELLOW",
+      "severity_score": 45.73,
+      "baseline_pred": 0,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2637_028.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.5488,
+      "texture_variance": 0.1732,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2637_035.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.4691,
+      "texture_variance": 0.9401,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 0,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2638_000.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.7394,
+      "texture_variance": 0.1512,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2638_001.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.2556,
+      "texture_variance": 0.1838,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2638_007.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.2851,
+      "texture_variance": 0.148,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2638_009.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.4497,
+      "texture_variance": 0.2058,
+      "triage_label": "YELLOW",
+      "severity_score": 39.37,
+      "baseline_pred": 0,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2638_012.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.6685,
+      "texture_variance": 0.122,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2638_015.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.6059,
+      "texture_variance": 0.2929,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2638_020.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.7478,
+      "texture_variance": 0.1182,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2638_023.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.3489,
+      "texture_variance": 0.1074,
+      "triage_label": "GREEN",
+      "severity_score": 17.32,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2638_024.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.5232,
+      "texture_variance": 0.1215,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2638_025.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.331,
+      "texture_variance": 0.3498,
+      "triage_label": "GREEN",
+      "severity_score": 17.84,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2638_026.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.4242,
+      "texture_variance": 0.1002,
+      "triage_label": "YELLOW",
+      "severity_score": 34.73,
+      "baseline_pred": 0,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2638_029.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.4996,
+      "texture_variance": 0.1499,
+      "triage_label": "YELLOW",
+      "severity_score": 49.9,
+      "baseline_pred": 0,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2638_031.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.5192,
+      "texture_variance": 0.1051,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2638_034.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.5275,
+      "texture_variance": 0.1307,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2638_035.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.4979,
+      "texture_variance": 0.2203,
+      "triage_label": "YELLOW",
+      "severity_score": 49.44,
+      "baseline_pred": 0,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2638_038.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.6153,
+      "texture_variance": 0.2352,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2638_040.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.6234,
+      "texture_variance": 0.0969,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2638_044.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.4592,
+      "texture_variance": 0.109,
+      "triage_label": "YELLOW",
+      "severity_score": 41.14,
+      "baseline_pred": 0,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2640_006.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.618,
+      "texture_variance": 0.2689,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2640_030.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.6509,
+      "texture_variance": 0.1559,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2640_040.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.2037,
+      "texture_variance": 0.4043,
+      "triage_label": "GREEN",
+      "severity_score": 19.88,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2640_042.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.5735,
+      "texture_variance": 0.3104,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2640_044.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.5816,
+      "texture_variance": 0.1907,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2697_000.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.798,
+      "texture_variance": 0.7512,
+      "triage_label": "RED",
+      "severity_score": 85.91,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2697_002.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9808,
+      "texture_variance": 0.9265,
+      "triage_label": "RED",
+      "severity_score": 85.91,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2697_005.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.8778,
+      "texture_variance": 0.6892,
+      "triage_label": "RED",
+      "severity_score": 85.91,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2697_006.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.8557,
+      "texture_variance": 0.5935,
+      "triage_label": "RED",
+      "severity_score": 85.21,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2697_010.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9908,
+      "texture_variance": 0.9237,
+      "triage_label": "RED",
+      "severity_score": 85.91,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2697_012.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9845,
+      "texture_variance": 0.351,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2697_017.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.973,
+      "texture_variance": 1.0,
+      "triage_label": "RED",
+      "severity_score": 85.91,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2697_022.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9913,
+      "texture_variance": 0.8615,
+      "triage_label": "RED",
+      "severity_score": 85.91,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2697_023.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9397,
+      "texture_variance": 0.3126,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2697_025.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9724,
+      "texture_variance": 0.7356,
+      "triage_label": "RED",
+      "severity_score": 85.91,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2697_034.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9761,
+      "texture_variance": 0.4904,
+      "triage_label": "RED",
+      "severity_score": 80.09,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2697_035.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9714,
+      "texture_variance": 0.7714,
+      "triage_label": "RED",
+      "severity_score": 85.91,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2697_038.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9379,
+      "texture_variance": 0.6501,
+      "triage_label": "RED",
+      "severity_score": 85.91,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2698_006.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9525,
+      "texture_variance": 0.414,
+      "triage_label": "YELLOW",
+      "severity_score": 54.54,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2698_011.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.8942,
+      "texture_variance": 0.2331,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2698_012.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.972,
+      "texture_variance": 1.0,
+      "triage_label": "RED",
+      "severity_score": 85.91,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2698_016.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9655,
+      "texture_variance": 0.2475,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2698_019.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9854,
+      "texture_variance": 1.0,
+      "triage_label": "RED",
+      "severity_score": 85.91,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2698_021.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.6512,
+      "texture_variance": 0.332,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2698_024.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9766,
+      "texture_variance": 0.8797,
+      "triage_label": "RED",
+      "severity_score": 85.91,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2698_025.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9794,
+      "texture_variance": 1.0,
+      "triage_label": "RED",
+      "severity_score": 85.91,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2698_027.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9689,
+      "texture_variance": 1.0,
+      "triage_label": "RED",
+      "severity_score": 85.91,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2698_031.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9254,
+      "texture_variance": 0.9626,
+      "triage_label": "RED",
+      "severity_score": 85.91,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2698_032.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.8969,
+      "texture_variance": 0.2222,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2698_037.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9456,
+      "texture_variance": 0.8351,
+      "triage_label": "RED",
+      "severity_score": 85.91,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2699_003.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9348,
+      "texture_variance": 0.5478,
+      "triage_label": "RED",
+      "severity_score": 84.61,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2699_005.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.8908,
+      "texture_variance": 0.4621,
+      "triage_label": "YELLOW",
+      "severity_score": 69.95,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2699_006.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9327,
+      "texture_variance": 1.0,
+      "triage_label": "RED",
+      "severity_score": 85.91,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2699_010.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9474,
+      "texture_variance": 0.8283,
+      "triage_label": "RED",
+      "severity_score": 85.91,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2699_012.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9004,
+      "texture_variance": 1.0,
+      "triage_label": "RED",
+      "severity_score": 85.91,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2699_016.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9392,
+      "texture_variance": 0.6009,
+      "triage_label": "RED",
+      "severity_score": 85.3,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2699_021.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9485,
+      "texture_variance": 0.4038,
+      "triage_label": "YELLOW",
+      "severity_score": 51.25,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2699_028.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.7473,
+      "texture_variance": 0.1504,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2701_003.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.8264,
+      "texture_variance": 0.3445,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2701_008.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.8187,
+      "texture_variance": 0.9059,
+      "triage_label": "RED",
+      "severity_score": 85.91,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2701_011.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.937,
+      "texture_variance": 1.0,
+      "triage_label": "RED",
+      "severity_score": 85.91,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2701_012.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9192,
+      "texture_variance": 1.0,
+      "triage_label": "RED",
+      "severity_score": 85.91,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2701_014.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.858,
+      "texture_variance": 1.0,
+      "triage_label": "RED",
+      "severity_score": 85.91,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2701_016.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9431,
+      "texture_variance": 1.0,
+      "triage_label": "RED",
+      "severity_score": 85.91,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2701_035.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9828,
+      "texture_variance": 0.5652,
+      "triage_label": "RED",
+      "severity_score": 84.84,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2703_001.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.948,
+      "texture_variance": 0.381,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2703_003.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9427,
+      "texture_variance": 0.7661,
+      "triage_label": "RED",
+      "severity_score": 85.91,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2703_005.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9827,
+      "texture_variance": 0.7665,
+      "triage_label": "RED",
+      "severity_score": 85.91,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2703_011.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.898,
+      "texture_variance": 0.2732,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2703_012.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9716,
+      "texture_variance": 0.4123,
+      "triage_label": "YELLOW",
+      "severity_score": 54.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2703_020.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9544,
+      "texture_variance": 0.3073,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2703_032.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9827,
+      "texture_variance": 0.6137,
+      "triage_label": "RED",
+      "severity_score": 85.47,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\aircraft_dataset\\stratified\\test\\defect\\aircraft_defect_IMG_2705_002.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.7729,
+      "texture_variance": 0.1454,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    }
+  ]
+}

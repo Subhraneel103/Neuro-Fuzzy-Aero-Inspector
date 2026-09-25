@@ -1,0 +1,690 @@
+{
+  "_metadata": {
+    "1_defect/neu_crazing_56.jpg": {
+      "label": 1,
+      "subtype": "crack",
+      "expected_triage": "RED",
+      "description": "Real NEU industrial steel crazing"
+    },
+    "0_benign/neu_clean_crazing_56.jpg": {
+      "label": 0,
+      "subtype": "pristine_metal",
+      "expected_triage": "GREEN",
+      "description": "Real defect-free hot-rolled steel plate"
+    },
+    "1_defect/neu_crazing_57.jpg": {
+      "label": 1,
+      "subtype": "crack",
+      "expected_triage": "RED",
+      "description": "Real NEU industrial steel crazing"
+    },
+    "0_benign/neu_clean_crazing_57.jpg": {
+      "label": 0,
+      "subtype": "pristine_metal",
+      "expected_triage": "GREEN",
+      "description": "Real defect-free hot-rolled steel plate"
+    },
+    "1_defect/neu_crazing_58.jpg": {
+      "label": 1,
+      "subtype": "crack",
+      "expected_triage": "RED",
+      "description": "Real NEU industrial steel crazing"
+    },
+    "0_benign/neu_clean_crazing_58.jpg": {
+      "label": 0,
+      "subtype": "pristine_metal",
+      "expected_triage": "GREEN",
+      "description": "Real defect-free hot-rolled steel plate"
+    },
+    "1_defect/neu_crazing_59.jpg": {
+      "label": 1,
+      "subtype": "crack",
+      "expected_triage": "RED",
+      "description": "Real NEU industrial steel crazing"
+    },
+    "0_benign/neu_clean_crazing_59.jpg": {
+      "label": 0,
+      "subtype": "pristine_metal",
+      "expected_triage": "GREEN",
+      "description": "Real defect-free hot-rolled steel plate"
+    },
+    "1_defect/neu_crazing_60.jpg": {
+      "label": 1,
+      "subtype": "crack",
+      "expected_triage": "RED",
+      "description": "Real NEU industrial steel crazing"
+    },
+    "0_benign/neu_clean_crazing_60.jpg": {
+      "label": 0,
+      "subtype": "pristine_metal",
+      "expected_triage": "GREEN",
+      "description": "Real defect-free hot-rolled steel plate"
+    },
+    "1_defect/neu_crazing_61.jpg": {
+      "label": 1,
+      "subtype": "crack",
+      "expected_triage": "RED",
+      "description": "Real NEU industrial steel crazing"
+    },
+    "0_benign/neu_clean_crazing_61.jpg": {
+      "label": 0,
+      "subtype": "pristine_metal",
+      "expected_triage": "GREEN",
+      "description": "Real defect-free hot-rolled steel plate"
+    },
+    "1_defect/neu_crazing_62.jpg": {
+      "label": 1,
+      "subtype": "crack",
+      "expected_triage": "RED",
+      "description": "Real NEU industrial steel crazing"
+    },
+    "0_benign/neu_clean_crazing_62.jpg": {
+      "label": 0,
+      "subtype": "pristine_metal",
+      "expected_triage": "GREEN",
+      "description": "Real defect-free hot-rolled steel plate"
+    },
+    "1_defect/neu_crazing_63.jpg": {
+      "label": 1,
+      "subtype": "crack",
+      "expected_triage": "RED",
+      "description": "Real NEU industrial steel crazing"
+    },
+    "0_benign/neu_clean_crazing_63.jpg": {
+      "label": 0,
+      "subtype": "pristine_metal",
+      "expected_triage": "GREEN",
+      "description": "Real defect-free hot-rolled steel plate"
+    },
+    "1_defect/neu_crazing_64.jpg": {
+      "label": 1,
+      "subtype": "crack",
+      "expected_triage": "RED",
+      "description": "Real NEU industrial steel crazing"
+    },
+    "0_benign/neu_clean_crazing_64.jpg": {
+      "label": 0,
+      "subtype": "pristine_metal",
+      "expected_triage": "GREEN",
+      "description": "Real defect-free hot-rolled steel plate"
+    },
+    "1_defect/neu_crazing_65.jpg": {
+      "label": 1,
+      "subtype": "crack",
+      "expected_triage": "RED",
+      "description": "Real NEU industrial steel crazing"
+    },
+    "0_benign/neu_clean_crazing_65.jpg": {
+      "label": 0,
+      "subtype": "pristine_metal",
+      "expected_triage": "GREEN",
+      "description": "Real defect-free hot-rolled steel plate"
+    },
+    "1_defect/neu_crazing_66.jpg": {
+      "label": 1,
+      "subtype": "crack",
+      "expected_triage": "RED",
+      "description": "Real NEU industrial steel crazing"
+    },
+    "0_benign/neu_clean_crazing_66.jpg": {
+      "label": 0,
+      "subtype": "pristine_metal",
+      "expected_triage": "GREEN",
+      "description": "Real defect-free hot-rolled steel plate"
+    },
+    "1_defect/neu_crazing_67.jpg": {
+      "label": 1,
+      "subtype": "crack",
+      "expected_triage": "RED",
+      "description": "Real NEU industrial steel crazing"
+    },
+    "0_benign/neu_clean_crazing_67.jpg": {
+      "label": 0,
+      "subtype": "pristine_metal",
+      "expected_triage": "GREEN",
+      "description": "Real defect-free hot-rolled steel plate"
+    },
+    "1_defect/neu_crazing_68.jpg": {
+      "label": 1,
+      "subtype": "crack",
+      "expected_triage": "RED",
+      "description": "Real NEU industrial steel crazing"
+    },
+    "0_benign/neu_clean_crazing_68.jpg": {
+      "label": 0,
+      "subtype": "pristine_metal",
+      "expected_triage": "GREEN",
+      "description": "Real defect-free hot-rolled steel plate"
+    },
+    "1_defect/neu_crazing_69.jpg": {
+      "label": 1,
+      "subtype": "crack",
+      "expected_triage": "RED",
+      "description": "Real NEU industrial steel crazing"
+    },
+    "0_benign/neu_clean_crazing_69.jpg": {
+      "label": 0,
+      "subtype": "pristine_metal",
+      "expected_triage": "GREEN",
+      "description": "Real defect-free hot-rolled steel plate"
+    },
+    "1_defect/neu_crazing_70.jpg": {
+      "label": 1,
+      "subtype": "crack",
+      "expected_triage": "RED",
+      "description": "Real NEU industrial steel crazing"
+    },
+    "0_benign/neu_clean_crazing_70.jpg": {
+      "label": 0,
+      "subtype": "pristine_metal",
+      "expected_triage": "GREEN",
+      "description": "Real defect-free hot-rolled steel plate"
+    },
+    "1_defect/neu_crazing_71.jpg": {
+      "label": 1,
+      "subtype": "crack",
+      "expected_triage": "RED",
+      "description": "Real NEU industrial steel crazing"
+    },
+    "0_benign/neu_clean_crazing_71.jpg": {
+      "label": 0,
+      "subtype": "pristine_metal",
+      "expected_triage": "GREEN",
+      "description": "Real defect-free hot-rolled steel plate"
+    },
+    "1_defect/neu_crazing_72.jpg": {
+      "label": 1,
+      "subtype": "crack",
+      "expected_triage": "RED",
+      "description": "Real NEU industrial steel crazing"
+    },
+    "0_benign/neu_clean_crazing_72.jpg": {
+      "label": 0,
+      "subtype": "pristine_metal",
+      "expected_triage": "GREEN",
+      "description": "Real defect-free hot-rolled steel plate"
+    },
+    "1_defect/neu_crazing_73.jpg": {
+      "label": 1,
+      "subtype": "crack",
+      "expected_triage": "RED",
+      "description": "Real NEU industrial steel crazing"
+    },
+    "0_benign/neu_clean_crazing_73.jpg": {
+      "label": 0,
+      "subtype": "pristine_metal",
+      "expected_triage": "GREEN",
+      "description": "Real defect-free hot-rolled steel plate"
+    },
+    "1_defect/neu_crazing_74.jpg": {
+      "label": 1,
+      "subtype": "crack",
+      "expected_triage": "RED",
+      "description": "Real NEU industrial steel crazing"
+    },
+    "0_benign/neu_clean_crazing_74.jpg": {
+      "label": 0,
+      "subtype": "pristine_metal",
+      "expected_triage": "GREEN",
+      "description": "Real defect-free hot-rolled steel plate"
+    },
+    "1_defect/neu_crazing_75.jpg": {
+      "label": 1,
+      "subtype": "crack",
+      "expected_triage": "RED",
+      "description": "Real NEU industrial steel crazing"
+    },
+    "0_benign/neu_clean_crazing_75.jpg": {
+      "label": 0,
+      "subtype": "pristine_metal",
+      "expected_triage": "GREEN",
+      "description": "Real defect-free hot-rolled steel plate"
+    },
+    "1_defect/neu_scratches_56.jpg": {
+      "label": 1,
+      "subtype": "scratch",
+      "expected_triage": "YELLOW",
+      "description": "Real NEU industrial steel scratches"
+    },
+    "0_benign/neu_clean_scratches_56.jpg": {
+      "label": 0,
+      "subtype": "pristine_metal",
+      "expected_triage": "GREEN",
+      "description": "Real defect-free hot-rolled steel plate"
+    },
+    "1_defect/neu_scratches_57.jpg": {
+      "label": 1,
+      "subtype": "scratch",
+      "expected_triage": "YELLOW",
+      "description": "Real NEU industrial steel scratches"
+    },
+    "0_benign/neu_clean_scratches_57.jpg": {
+      "label": 0,
+      "subtype": "pristine_metal",
+      "expected_triage": "GREEN",
+      "description": "Real defect-free hot-rolled steel plate"
+    },
+    "1_defect/neu_scratches_58.jpg": {
+      "label": 1,
+      "subtype": "scratch",
+      "expected_triage": "YELLOW",
+      "description": "Real NEU industrial steel scratches"
+    },
+    "0_benign/neu_clean_scratches_58.jpg": {
+      "label": 0,
+      "subtype": "pristine_metal",
+      "expected_triage": "GREEN",
+      "description": "Real defect-free hot-rolled steel plate"
+    },
+    "1_defect/neu_scratches_59.jpg": {
+      "label": 1,
+      "subtype": "scratch",
+      "expected_triage": "YELLOW",
+      "description": "Real NEU industrial steel scratches"
+    },
+    "0_benign/neu_clean_scratches_59.jpg": {
+      "label": 0,
+      "subtype": "pristine_metal",
+      "expected_triage": "GREEN",
+      "description": "Real defect-free hot-rolled steel plate"
+    },
+    "1_defect/neu_scratches_60.jpg": {
+      "label": 1,
+      "subtype": "scratch",
+      "expected_triage": "YELLOW",
+      "description": "Real NEU industrial steel scratches"
+    },
+    "0_benign/neu_clean_scratches_60.jpg": {
+      "label": 0,
+      "subtype": "pristine_metal",
+      "expected_triage": "GREEN",
+      "description": "Real defect-free hot-rolled steel plate"
+    },
+    "1_defect/neu_scratches_61.jpg": {
+      "label": 1,
+      "subtype": "scratch",
+      "expected_triage": "YELLOW",
+      "description": "Real NEU industrial steel scratches"
+    },
+    "0_benign/neu_clean_scratches_61.jpg": {
+      "label": 0,
+      "subtype": "pristine_metal",
+      "expected_triage": "GREEN",
+      "description": "Real defect-free hot-rolled steel plate"
+    },
+    "1_defect/neu_scratches_62.jpg": {
+      "label": 1,
+      "subtype": "scratch",
+      "expected_triage": "YELLOW",
+      "description": "Real NEU industrial steel scratches"
+    },
+    "0_benign/neu_clean_scratches_62.jpg": {
+      "label": 0,
+      "subtype": "pristine_metal",
+      "expected_triage": "GREEN",
+      "description": "Real defect-free hot-rolled steel plate"
+    },
+    "1_defect/neu_scratches_63.jpg": {
+      "label": 1,
+      "subtype": "scratch",
+      "expected_triage": "YELLOW",
+      "description": "Real NEU industrial steel scratches"
+    },
+    "0_benign/neu_clean_scratches_63.jpg": {
+      "label": 0,
+      "subtype": "pristine_metal",
+      "expected_triage": "GREEN",
+      "description": "Real defect-free hot-rolled steel plate"
+    },
+    "1_defect/neu_scratches_64.jpg": {
+      "label": 1,
+      "subtype": "scratch",
+      "expected_triage": "YELLOW",
+      "description": "Real NEU industrial steel scratches"
+    },
+    "0_benign/neu_clean_scratches_64.jpg": {
+      "label": 0,
+      "subtype": "pristine_metal",
+      "expected_triage": "GREEN",
+      "description": "Real defect-free hot-rolled steel plate"
+    },
+    "1_defect/neu_scratches_65.jpg": {
+      "label": 1,
+      "subtype": "scratch",
+      "expected_triage": "YELLOW",
+      "description": "Real NEU industrial steel scratches"
+    },
+    "0_benign/neu_clean_scratches_65.jpg": {
+      "label": 0,
+      "subtype": "pristine_metal",
+      "expected_triage": "GREEN",
+      "description": "Real defect-free hot-rolled steel plate"
+    },
+    "1_defect/neu_scratches_66.jpg": {
+      "label": 1,
+      "subtype": "scratch",
+      "expected_triage": "YELLOW",
+      "description": "Real NEU industrial steel scratches"
+    },
+    "0_benign/neu_clean_scratches_66.jpg": {
+      "label": 0,
+      "subtype": "pristine_metal",
+      "expected_triage": "GREEN",
+      "description": "Real defect-free hot-rolled steel plate"
+    },
+    "1_defect/neu_scratches_67.jpg": {
+      "label": 1,
+      "subtype": "scratch",
+      "expected_triage": "YELLOW",
+      "description": "Real NEU industrial steel scratches"
+    },
+    "0_benign/neu_clean_scratches_67.jpg": {
+      "label": 0,
+      "subtype": "pristine_metal",
+      "expected_triage": "GREEN",
+      "description": "Real defect-free hot-rolled steel plate"
+    },
+    "1_defect/neu_scratches_68.jpg": {
+      "label": 1,
+      "subtype": "scratch",
+      "expected_triage": "YELLOW",
+      "description": "Real NEU industrial steel scratches"
+    },
+    "0_benign/neu_clean_scratches_68.jpg": {
+      "label": 0,
+      "subtype": "pristine_metal",
+      "expected_triage": "GREEN",
+      "description": "Real defect-free hot-rolled steel plate"
+    },
+    "1_defect/neu_scratches_69.jpg": {
+      "label": 1,
+      "subtype": "scratch",
+      "expected_triage": "YELLOW",
+      "description": "Real NEU industrial steel scratches"
+    },
+    "0_benign/neu_clean_scratches_69.jpg": {
+      "label": 0,
+      "subtype": "pristine_metal",
+      "expected_triage": "GREEN",
+      "description": "Real defect-free hot-rolled steel plate"
+    },
+    "1_defect/neu_scratches_70.jpg": {
+      "label": 1,
+      "subtype": "scratch",
+      "expected_triage": "YELLOW",
+      "description": "Real NEU industrial steel scratches"
+    },
+    "0_benign/neu_clean_scratches_70.jpg": {
+      "label": 0,
+      "subtype": "pristine_metal",
+      "expected_triage": "GREEN",
+      "description": "Real defect-free hot-rolled steel plate"
+    },
+    "1_defect/neu_scratches_71.jpg": {
+      "label": 1,
+      "subtype": "scratch",
+      "expected_triage": "YELLOW",
+      "description": "Real NEU industrial steel scratches"
+    },
+    "0_benign/neu_clean_scratches_71.jpg": {
+      "label": 0,
+      "subtype": "pristine_metal",
+      "expected_triage": "GREEN",
+      "description": "Real defect-free hot-rolled steel plate"
+    },
+    "1_defect/neu_scratches_72.jpg": {
+      "label": 1,
+      "subtype": "scratch",
+      "expected_triage": "YELLOW",
+      "description": "Real NEU industrial steel scratches"
+    },
+    "0_benign/neu_clean_scratches_72.jpg": {
+      "label": 0,
+      "subtype": "pristine_metal",
+      "expected_triage": "GREEN",
+      "description": "Real defect-free hot-rolled steel plate"
+    },
+    "1_defect/neu_scratches_73.jpg": {
+      "label": 1,
+      "subtype": "scratch",
+      "expected_triage": "YELLOW",
+      "description": "Real NEU industrial steel scratches"
+    },
+    "0_benign/neu_clean_scratches_73.jpg": {
+      "label": 0,
+      "subtype": "pristine_metal",
+      "expected_triage": "GREEN",
+      "description": "Real defect-free hot-rolled steel plate"
+    },
+    "1_defect/neu_scratches_74.jpg": {
+      "label": 1,
+      "subtype": "scratch",
+      "expected_triage": "YELLOW",
+      "description": "Real NEU industrial steel scratches"
+    },
+    "0_benign/neu_clean_scratches_74.jpg": {
+      "label": 0,
+      "subtype": "pristine_metal",
+      "expected_triage": "GREEN",
+      "description": "Real defect-free hot-rolled steel plate"
+    },
+    "1_defect/neu_scratches_75.jpg": {
+      "label": 1,
+      "subtype": "scratch",
+      "expected_triage": "YELLOW",
+      "description": "Real NEU industrial steel scratches"
+    },
+    "0_benign/neu_clean_scratches_75.jpg": {
+      "label": 0,
+      "subtype": "pristine_metal",
+      "expected_triage": "GREEN",
+      "description": "Real defect-free hot-rolled steel plate"
+    },
+    "1_defect/neu_inclusion_16.jpg": {
+      "label": 1,
+      "subtype": "inclusion",
+      "expected_triage": "YELLOW",
+      "description": "Real NEU industrial steel other"
+    },
+    "0_benign/neu_clean_inclusion_16.jpg": {
+      "label": 0,
+      "subtype": "pristine_metal",
+      "expected_triage": "GREEN",
+      "description": "Real defect-free hot-rolled steel plate"
+    },
+    "1_defect/neu_pitted_surface_16.jpg": {
+      "label": 1,
+      "subtype": "inclusion",
+      "expected_triage": "YELLOW",
+      "description": "Real NEU industrial steel other"
+    },
+    "0_benign/neu_clean_pitted_surface_16.jpg": {
+      "label": 0,
+      "subtype": "pristine_metal",
+      "expected_triage": "GREEN",
+      "description": "Real defect-free hot-rolled steel plate"
+    },
+    "1_defect/neu_inclusion_17.jpg": {
+      "label": 1,
+      "subtype": "inclusion",
+      "expected_triage": "YELLOW",
+      "description": "Real NEU industrial steel other"
+    },
+    "0_benign/neu_clean_inclusion_17.jpg": {
+      "label": 0,
+      "subtype": "pristine_metal",
+      "expected_triage": "GREEN",
+      "description": "Real defect-free hot-rolled steel plate"
+    },
+    "1_defect/neu_pitted_surface_17.jpg": {
+      "label": 1,
+      "subtype": "inclusion",
+      "expected_triage": "YELLOW",
+      "description": "Real NEU industrial steel other"
+    },
+    "0_benign/neu_clean_pitted_surface_17.jpg": {
+      "label": 0,
+      "subtype": "pristine_metal",
+      "expected_triage": "GREEN",
+      "description": "Real defect-free hot-rolled steel plate"
+    },
+    "1_defect/neu_inclusion_18.jpg": {
+      "label": 1,
+      "subtype": "inclusion",
+      "expected_triage": "YELLOW",
+      "description": "Real NEU industrial steel other"
+    },
+    "0_benign/neu_clean_inclusion_18.jpg": {
+      "label": 0,
+      "subtype": "pristine_metal",
+      "expected_triage": "GREEN",
+      "description": "Real defect-free hot-rolled steel plate"
+    },
+    "1_defect/neu_inclusion_19.jpg": {
+      "label": 1,
+      "subtype": "inclusion",
+      "expected_triage": "YELLOW",
+      "description": "Real NEU industrial steel other"
+    },
+    "0_benign/neu_clean_inclusion_19.jpg": {
+      "label": 0,
+      "subtype": "pristine_metal",
+      "expected_triage": "GREEN",
+      "description": "Real defect-free hot-rolled steel plate"
+    },
+    "1_defect/neu_pitted_surface_19.jpg": {
+      "label": 1,
+      "subtype": "inclusion",
+      "expected_triage": "YELLOW",
+      "description": "Real NEU industrial steel other"
+    },
+    "0_benign/neu_clean_pitted_surface_19.jpg": {
+      "label": 0,
+      "subtype": "pristine_metal",
+      "expected_triage": "GREEN",
+      "description": "Real defect-free hot-rolled steel plate"
+    },
+    "1_defect/neu_inclusion_20.jpg": {
+      "label": 1,
+      "subtype": "inclusion",
+      "expected_triage": "YELLOW",
+      "description": "Real NEU industrial steel other"
+    },
+    "0_benign/neu_clean_inclusion_20.jpg": {
+      "label": 0,
+      "subtype": "pristine_metal",
+      "expected_triage": "GREEN",
+      "description": "Real defect-free hot-rolled steel plate"
+    },
+    "1_defect/neu_pitted_surface_20.jpg": {
+      "label": 1,
+      "subtype": "inclusion",
+      "expected_triage": "YELLOW",
+      "description": "Real NEU industrial steel other"
+    },
+    "0_benign/neu_clean_pitted_surface_20.jpg": {
+      "label": 0,
+      "subtype": "pristine_metal",
+      "expected_triage": "GREEN",
+      "description": "Real defect-free hot-rolled steel plate"
+    }
+  },
+  "1_defect/neu_crazing_56.jpg": 1,
+  "0_benign/neu_clean_crazing_56.jpg": 0,
+  "1_defect/neu_crazing_57.jpg": 1,
+  "0_benign/neu_clean_crazing_57.jpg": 0,
+  "1_defect/neu_crazing_58.jpg": 1,
+  "0_benign/neu_clean_crazing_58.jpg": 0,
+  "1_defect/neu_crazing_59.jpg": 1,
+  "0_benign/neu_clean_crazing_59.jpg": 0,
+  "1_defect/neu_crazing_60.jpg": 1,
+  "0_benign/neu_clean_crazing_60.jpg": 0,
+  "1_defect/neu_crazing_61.jpg": 1,
+  "0_benign/neu_clean_crazing_61.jpg": 0,
+  "1_defect/neu_crazing_62.jpg": 1,
+  "0_benign/neu_clean_crazing_62.jpg": 0,
+  "1_defect/neu_crazing_63.jpg": 1,
+  "0_benign/neu_clean_crazing_63.jpg": 0,
+  "1_defect/neu_crazing_64.jpg": 1,
+  "0_benign/neu_clean_crazing_64.jpg": 0,
+  "1_defect/neu_crazing_65.jpg": 1,
+  "0_benign/neu_clean_crazing_65.jpg": 0,
+  "1_defect/neu_crazing_66.jpg": 1,
+  "0_benign/neu_clean_crazing_66.jpg": 0,
+  "1_defect/neu_crazing_67.jpg": 1,
+  "0_benign/neu_clean_crazing_67.jpg": 0,
+  "1_defect/neu_crazing_68.jpg": 1,
+  "0_benign/neu_clean_crazing_68.jpg": 0,
+  "1_defect/neu_crazing_69.jpg": 1,
+  "0_benign/neu_clean_crazing_69.jpg": 0,
+  "1_defect/neu_crazing_70.jpg": 1,
+  "0_benign/neu_clean_crazing_70.jpg": 0,
+  "1_defect/neu_crazing_71.jpg": 1,
+  "0_benign/neu_clean_crazing_71.jpg": 0,
+  "1_defect/neu_crazing_72.jpg": 1,
+  "0_benign/neu_clean_crazing_72.jpg": 0,
+  "1_defect/neu_crazing_73.jpg": 1,
+  "0_benign/neu_clean_crazing_73.jpg": 0,
+  "1_defect/neu_crazing_74.jpg": 1,
+  "0_benign/neu_clean_crazing_74.jpg": 0,
+  "1_defect/neu_crazing_75.jpg": 1,
+  "0_benign/neu_clean_crazing_75.jpg": 0,
+  "1_defect/neu_scratches_56.jpg": 1,
+  "0_benign/neu_clean_scratches_56.jpg": 0,
+  "1_defect/neu_scratches_57.jpg": 1,
+  "0_benign/neu_clean_scratches_57.jpg": 0,
+  "1_defect/neu_scratches_58.jpg": 1,
+  "0_benign/neu_clean_scratches_58.jpg": 0,
+  "1_defect/neu_scratches_59.jpg": 1,
+  "0_benign/neu_clean_scratches_59.jpg": 0,
+  "1_defect/neu_scratches_60.jpg": 1,
+  "0_benign/neu_clean_scratches_60.jpg": 0,
+  "1_defect/neu_scratches_61.jpg": 1,
+  "0_benign/neu_clean_scratches_61.jpg": 0,
+  "1_defect/neu_scratches_62.jpg": 1,
+  "0_benign/neu_clean_scratches_62.jpg": 0,
+  "1_defect/neu_scratches_63.jpg": 1,
+  "0_benign/neu_clean_scratches_63.jpg": 0,
+  "1_defect/neu_scratches_64.jpg": 1,
+  "0_benign/neu_clean_scratches_64.jpg": 0,
+  "1_defect/neu_scratches_65.jpg": 1,
+  "0_benign/neu_clean_scratches_65.jpg": 0,
+  "1_defect/neu_scratches_66.jpg": 1,
+  "0_benign/neu_clean_scratches_66.jpg": 0,
+  "1_defect/neu_scratches_67.jpg": 1,
+  "0_benign/neu_clean_scratches_67.jpg": 0,
+  "1_defect/neu_scratches_68.jpg": 1,
+  "0_benign/neu_clean_scratches_68.jpg": 0,
+  "1_defect/neu_scratches_69.jpg": 1,
+  "0_benign/neu_clean_scratches_69.jpg": 0,
+  "1_defect/neu_scratches_70.jpg": 1,
+  "0_benign/neu_clean_scratches_70.jpg": 0,
+  "1_defect/neu_scratches_71.jpg": 1,
+  "0_benign/neu_clean_scratches_71.jpg": 0,
+  "1_defect/neu_scratches_72.jpg": 1,
+  "0_benign/neu_clean_scratches_72.jpg": 0,
+  "1_defect/neu_scratches_73.jpg": 1,
+  "0_benign/neu_clean_scratches_73.jpg": 0,
+  "1_defect/neu_scratches_74.jpg": 1,
+  "0_benign/neu_clean_scratches_74.jpg": 0,
+  "1_defect/neu_scratches_75.jpg": 1,
+  "0_benign/neu_clean_scratches_75.jpg": 0,
+  "1_defect/neu_inclusion_16.jpg": 1,
+  "0_benign/neu_clean_inclusion_16.jpg": 0,
+  "1_defect/neu_pitted_surface_16.jpg": 1,
+  "0_benign/neu_clean_pitted_surface_16.jpg": 0,
+  "1_defect/neu_inclusion_17.jpg": 1,
+  "0_benign/neu_clean_inclusion_17.jpg": 0,
+  "1_defect/neu_pitted_surface_17.jpg": 1,
+  "0_benign/neu_clean_pitted_surface_17.jpg": 0,
+  "1_defect/neu_inclusion_18.jpg": 1,
+  "0_benign/neu_clean_inclusion_18.jpg": 0,
+  "1_defect/neu_inclusion_19.jpg": 1,
+  "0_benign/neu_clean_inclusion_19.jpg": 0,
+  "1_defect/neu_pitted_surface_19.jpg": 1,
+  "0_benign/neu_clean_pitted_surface_19.jpg": 0,
+  "1_defect/neu_inclusion_20.jpg": 1,
+  "0_benign/neu_clean_inclusion_20.jpg": 0,
+  "1_defect/neu_pitted_surface_20.jpg": 1,
+  "0_benign/neu_clean_pitted_surface_20.jpg": 0
+}

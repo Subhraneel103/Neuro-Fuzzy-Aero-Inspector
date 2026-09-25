@@ -146,8 +146,8 @@ def train(args):
     log.info(f"Device: {device}")
 
     # Datasets
-    train_ds = ImageFolder("data/train", transform=get_transforms("train"))
-    val_ds = ImageFolder("data/val", transform=get_transforms("val"))
+    train_ds = ImageFolder(args.train_dir, transform=get_transforms("train"))
+    val_ds = ImageFolder(args.val_dir, transform=get_transforms("val"))
     num_classes = len(train_ds.classes)
     log.info(f"Classes: {train_ds.classes} ({num_classes} total)")
     log.info(f"Train: {len(train_ds)} | Val: {len(val_ds)}")
@@ -158,6 +158,9 @@ def train(args):
 
     # Model + loss + optimizer
     model = build_model(num_classes=num_classes, freeze_backbone=True).to(device)
+    if args.init_weights and Path(args.init_weights).exists():
+        log.info(f"Loading initial weights from {args.init_weights}...")
+        model.load_state_dict(torch.load(args.init_weights, map_location=device))
 
     # Focal loss via weighted CE — handle class imbalance
     class_counts = [sum(1 for _, l in train_ds.samples if l == i) for i in range(num_classes)]
@@ -196,19 +199,26 @@ def train(args):
 
         if val_acc > best_val_acc:
             best_val_acc = val_acc
-            torch.save(model.state_dict(), CHECKPOINT_DIR / "mobilenetv3_aero_best.pt")
+            best_ckpt = CHECKPOINT_DIR / f"{args.checkpoint_name}_best.pt"
+            torch.save(model.state_dict(), best_ckpt)
             log.info(f"  ✓ Best model saved (val_acc={val_acc:.3f})")
 
     # Save final checkpoint
-    torch.save(model.state_dict(), CHECKPOINT_DIR / "mobilenetv3_aero.pt")
+    final_ckpt = CHECKPOINT_DIR / f"{args.checkpoint_name}.pt"
+    torch.save(model.state_dict(), final_ckpt)
     log.info(f"\n✅ Training complete. Best val accuracy: {best_val_acc:.3f}")
-    log.info(f"   Checkpoint: {CHECKPOINT_DIR / 'mobilenetv3_aero.pt'}")
+    log.info(f"   Checkpoint: {final_ckpt}")
 
     # Export to ONNX
     log.info("Exporting to ONNX...")
+    best_ckpt = CHECKPOINT_DIR / f"{args.checkpoint_name}_best.pt"
+    if best_ckpt.exists():
+        log.info(f"Loading best weights from {best_ckpt} for ONNX export...")
+        model.load_state_dict(torch.load(best_ckpt, map_location=device))
     model.eval()
     dummy = torch.randn(1, 3, 224, 224).to(device)
-    onnx_path = CHECKPOINT_DIR / "mobilenetv3_aero.onnx"
+    onnx_path = Path(args.export_onnx)
+    onnx_path.parent.mkdir(parents=True, exist_ok=True)
     torch.onnx.export(
         model, dummy, str(onnx_path),
         input_names=["image"],
@@ -231,6 +241,11 @@ if __name__ == "__main__":
     parser.add_argument("--batch-size", type=int, default=32)
     parser.add_argument("--lr", type=float, default=1e-3)
     parser.add_argument("--head-only", action="store_true", help="Only train head, never unfreeze backbone")
+    parser.add_argument("--train-dir", default="data/train", help="Path to training directory")
+    parser.add_argument("--val-dir", default="data/val", help="Path to validation directory")
+    parser.add_argument("--checkpoint-name", default="mobilenetv3_aero", help="Checkpoint name prefix")
+    parser.add_argument("--export-onnx", default="models/checkpoints/mobilenetv3_aero.onnx", help="Path to export ONNX")
+    parser.add_argument("--init-weights", default="", help="Path to weights to initialize from")
     args = parser.parse_args()
     train(args)
 

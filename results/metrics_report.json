@@ -58,23 +58,13 @@
     "auto_clear_missed_defects": 0,
     "auto_clear_safety_rate": 1.0
   },
-  "human_assisted": {
-    "labor_saved_pct": 41.8,
-    "escaped_defects": 0,
-    "escape_rate": 0.0,
-    "false_red_groundings": 0,
-    "critical_grounding_precision": 1.0,
-    "effective_accuracy": 1.0,
-    "inspections_required": 57,
-    "inspections_eliminated": 41
-  },
   "edge": {
     "n_samples": 20,
-    "cnn_only_avg_ms": 1.5,
-    "cnn_only_p95_ms": 1.8,
-    "full_pipeline_avg_ms": 3.4,
-    "full_pipeline_p95_ms": 3.8,
-    "throughput_images_per_min": 17624.0,
+    "cnn_only_avg_ms": 1.2,
+    "cnn_only_p95_ms": 1.6,
+    "full_pipeline_avg_ms": 2.7,
+    "full_pipeline_p95_ms": 3.1,
+    "throughput_images_per_min": 21975.0,
     "model_size_mb": 6.09
   },
   "per_image": [

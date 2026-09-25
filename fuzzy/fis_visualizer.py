@@ -10,11 +10,16 @@ Generates:
 
 import numpy as np
 import matplotlib
-matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import matplotlib.gridspec as gridspec
 import skfuzzy as fuzz
+
+# Use non-interactive backend for server environments
 import os
+if os.environ.get("DISPLAY") or os.name == "nt":
+    matplotlib.use("TkAgg" if os.name == "nt" else "Agg")
+else:
+    matplotlib.use("Agg")
 
 
 def plot_all_membership_functions(save_path: str = None) -> plt.Figure:
