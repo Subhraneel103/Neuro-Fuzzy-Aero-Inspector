@@ -1,0 +1,1062 @@
+{
+  "baseline": {
+    "pipeline": "Baseline",
+    "accuracy": 0.9388,
+    "precision_defect": 0.8909,
+    "recall_defect": 1.0,
+    "f1_defect": 0.9423,
+    "false_positive_rate": 0.1224,
+    "false_negative_rate": 0.0,
+    "true_positives": 49,
+    "true_negatives": 43,
+    "false_positives": 6,
+    "false_negatives": 0,
+    "confusion_matrix": [
+      [
+        43,
+        6
+      ],
+      [
+        0,
+        49
+      ]
+    ]
+  },
+  "hybrid": {
+    "pipeline": "Hybrid",
+    "accuracy": 0.9184,
+    "precision_defect": 0.8596,
+    "recall_defect": 1.0,
+    "f1_defect": 0.9245,
+    "false_positive_rate": 0.1633,
+    "false_negative_rate": 0.0,
+    "true_positives": 49,
+    "true_negatives": 41,
+    "false_positives": 8,
+    "false_negatives": 0,
+    "confusion_matrix": [
+      [
+        41,
+        8
+      ],
+      [
+        0,
+        49
+      ]
+    ]
+  },
+  "triage": {
+    "total_images": 98,
+    "green_count": 41,
+    "yellow_count": 42,
+    "red_count": 15,
+    "auto_clear_pct": 41.8,
+    "human_review_pct": 42.9,
+    "escalation_pct": 15.3,
+    "escalation_catch_rate": 1.0,
+    "auto_clear_correct": 41,
+    "auto_clear_missed_defects": 0,
+    "auto_clear_safety_rate": 1.0
+  },
+  "human_assisted": {
+    "labor_saved_pct": 41.8,
+    "escaped_defects": 0,
+    "escape_rate": 0.0,
+    "false_red_groundings": 0,
+    "critical_grounding_precision": 1.0,
+    "effective_accuracy": 1.0,
+    "inspections_required": 57,
+    "inspections_eliminated": 41
+  },
+  "edge": {
+    "n_samples": 20,
+    "cnn_only_avg_ms": 1.5,
+    "cnn_only_p95_ms": 1.8,
+    "full_pipeline_avg_ms": 3.4,
+    "full_pipeline_p95_ms": 3.8,
+    "throughput_images_per_min": 17624.0,
+    "model_size_mb": 6.09
+  },
+  "per_image": [
+    {
+      "path": "data\\splits\\test\\1_defect\\neu_crazing_56.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.8469,
+      "texture_variance": 0.7372,
+      "triage_label": "RED",
+      "severity_score": 85.91,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\splits\\test\\0_benign\\neu_clean_crazing_56.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.0013,
+      "texture_variance": 0.0027,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\splits\\test\\1_defect\\neu_crazing_57.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9964,
+      "texture_variance": 0.4976,
+      "triage_label": "RED",
+      "severity_score": 82.97,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\splits\\test\\0_benign\\neu_clean_crazing_57.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.0008,
+      "texture_variance": 0.0025,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\splits\\test\\1_defect\\neu_crazing_58.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9622,
+      "texture_variance": 0.9557,
+      "triage_label": "RED",
+      "severity_score": 85.91,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\splits\\test\\0_benign\\neu_clean_crazing_58.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.0018,
+      "texture_variance": 0.003,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\splits\\test\\1_defect\\neu_crazing_59.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9971,
+      "texture_variance": 0.4744,
+      "triage_label": "RED",
+      "severity_score": 74.19,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\splits\\test\\0_benign\\neu_clean_crazing_59.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.0022,
+      "texture_variance": 0.0025,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\splits\\test\\1_defect\\neu_crazing_60.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9984,
+      "texture_variance": 0.5397,
+      "triage_label": "RED",
+      "severity_score": 84.5,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\splits\\test\\0_benign\\neu_clean_crazing_60.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.0026,
+      "texture_variance": 0.0025,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\splits\\test\\1_defect\\neu_crazing_61.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.8442,
+      "texture_variance": 0.6707,
+      "triage_label": "RED",
+      "severity_score": 85.91,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\splits\\test\\0_benign\\neu_clean_crazing_61.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.0065,
+      "texture_variance": 0.0026,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\splits\\test\\1_defect\\neu_crazing_62.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.7414,
+      "texture_variance": 0.9932,
+      "triage_label": "RED",
+      "severity_score": 85.81,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\splits\\test\\0_benign\\neu_clean_crazing_62.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.6062,
+      "texture_variance": 0.1389,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\splits\\test\\1_defect\\neu_crazing_63.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9369,
+      "texture_variance": 0.5181,
+      "triage_label": "RED",
+      "severity_score": 84.2,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\splits\\test\\0_benign\\neu_clean_crazing_63.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.0019,
+      "texture_variance": 0.0025,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\splits\\test\\1_defect\\neu_crazing_64.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9714,
+      "texture_variance": 0.459,
+      "triage_label": "YELLOW",
+      "severity_score": 68.9,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\splits\\test\\0_benign\\neu_clean_crazing_64.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.0008,
+      "texture_variance": 0.0024,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\splits\\test\\1_defect\\neu_crazing_65.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.5746,
+      "texture_variance": 0.8188,
+      "triage_label": "YELLOW",
+      "severity_score": 63.17,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\splits\\test\\0_benign\\neu_clean_crazing_65.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.0024,
+      "texture_variance": 0.0028,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\splits\\test\\1_defect\\neu_crazing_66.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9976,
+      "texture_variance": 0.5024,
+      "triage_label": "RED",
+      "severity_score": 83.99,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\splits\\test\\0_benign\\neu_clean_crazing_66.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.0079,
+      "texture_variance": 0.0024,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\splits\\test\\1_defect\\neu_crazing_67.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9944,
+      "texture_variance": 0.5188,
+      "triage_label": "RED",
+      "severity_score": 84.22,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\splits\\test\\0_benign\\neu_clean_crazing_67.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.0014,
+      "texture_variance": 0.0024,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\splits\\test\\1_defect\\neu_crazing_68.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9982,
+      "texture_variance": 0.5569,
+      "triage_label": "RED",
+      "severity_score": 84.73,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\splits\\test\\0_benign\\neu_clean_crazing_68.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.0005,
+      "texture_variance": 0.0025,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\splits\\test\\1_defect\\neu_crazing_69.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.6031,
+      "texture_variance": 0.9068,
+      "triage_label": "YELLOW",
+      "severity_score": 68.89,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\splits\\test\\0_benign\\neu_clean_crazing_69.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.329,
+      "texture_variance": 0.1004,
+      "triage_label": "GREEN",
+      "severity_score": 17.0,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\splits\\test\\1_defect\\neu_crazing_70.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.6185,
+      "texture_variance": 0.9195,
+      "triage_label": "RED",
+      "severity_score": 72.82,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\splits\\test\\0_benign\\neu_clean_crazing_70.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.0014,
+      "texture_variance": 0.0027,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\splits\\test\\1_defect\\neu_crazing_71.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.8049,
+      "texture_variance": 1.0,
+      "triage_label": "RED",
+      "severity_score": 85.91,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\splits\\test\\0_benign\\neu_clean_crazing_71.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.0045,
+      "texture_variance": 0.0028,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\splits\\test\\1_defect\\neu_crazing_72.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9913,
+      "texture_variance": 0.3799,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\splits\\test\\0_benign\\neu_clean_crazing_72.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.0005,
+      "texture_variance": 0.0023,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\splits\\test\\1_defect\\neu_crazing_73.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.996,
+      "texture_variance": 0.4888,
+      "triage_label": "RED",
+      "severity_score": 79.49,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\splits\\test\\0_benign\\neu_clean_crazing_73.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.0014,
+      "texture_variance": 0.0024,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\splits\\test\\1_defect\\neu_crazing_74.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9896,
+      "texture_variance": 0.4492,
+      "triage_label": "YELLOW",
+      "severity_score": 65.71,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\splits\\test\\0_benign\\neu_clean_crazing_74.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.0017,
+      "texture_variance": 0.0024,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\splits\\test\\1_defect\\neu_crazing_75.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9805,
+      "texture_variance": 0.4717,
+      "triage_label": "RED",
+      "severity_score": 73.22,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\splits\\test\\0_benign\\neu_clean_crazing_75.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.0012,
+      "texture_variance": 0.0025,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\splits\\test\\1_defect\\neu_scratches_56.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9945,
+      "texture_variance": 0.0353,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\splits\\test\\0_benign\\neu_clean_scratches_56.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.0592,
+      "texture_variance": 0.0047,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\splits\\test\\1_defect\\neu_scratches_57.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9972,
+      "texture_variance": 0.0196,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\splits\\test\\0_benign\\neu_clean_scratches_57.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.0272,
+      "texture_variance": 0.0016,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\splits\\test\\1_defect\\neu_scratches_58.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9985,
+      "texture_variance": 0.0214,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\splits\\test\\0_benign\\neu_clean_scratches_58.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.4861,
+      "texture_variance": 0.0036,
+      "triage_label": "YELLOW",
+      "severity_score": 46.62,
+      "baseline_pred": 0,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\splits\\test\\1_defect\\neu_scratches_59.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9921,
+      "texture_variance": 0.0599,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\splits\\test\\0_benign\\neu_clean_scratches_59.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.0132,
+      "texture_variance": 0.0016,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\splits\\test\\1_defect\\neu_scratches_60.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.971,
+      "texture_variance": 0.0623,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\splits\\test\\0_benign\\neu_clean_scratches_60.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.6011,
+      "texture_variance": 0.0065,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\splits\\test\\1_defect\\neu_scratches_61.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9192,
+      "texture_variance": 0.0497,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\splits\\test\\0_benign\\neu_clean_scratches_61.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.3171,
+      "texture_variance": 0.0045,
+      "triage_label": "GREEN",
+      "severity_score": 16.81,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\splits\\test\\1_defect\\neu_scratches_62.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9962,
+      "texture_variance": 0.0258,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\splits\\test\\0_benign\\neu_clean_scratches_62.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.2598,
+      "texture_variance": 0.0033,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\splits\\test\\1_defect\\neu_scratches_63.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9963,
+      "texture_variance": 0.0306,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\splits\\test\\0_benign\\neu_clean_scratches_63.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.9821,
+      "texture_variance": 0.0046,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\splits\\test\\1_defect\\neu_scratches_64.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9929,
+      "texture_variance": 0.0319,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\splits\\test\\0_benign\\neu_clean_scratches_64.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.9248,
+      "texture_variance": 0.0037,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\splits\\test\\1_defect\\neu_scratches_65.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9955,
+      "texture_variance": 0.0581,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\splits\\test\\0_benign\\neu_clean_scratches_65.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.3204,
+      "texture_variance": 0.006,
+      "triage_label": "GREEN",
+      "severity_score": 16.86,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\splits\\test\\1_defect\\neu_scratches_66.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9974,
+      "texture_variance": 0.0335,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\splits\\test\\0_benign\\neu_clean_scratches_66.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.0062,
+      "texture_variance": 0.002,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\splits\\test\\1_defect\\neu_scratches_67.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9963,
+      "texture_variance": 0.0352,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\splits\\test\\0_benign\\neu_clean_scratches_67.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.3209,
+      "texture_variance": 0.004,
+      "triage_label": "GREEN",
+      "severity_score": 16.87,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\splits\\test\\1_defect\\neu_scratches_68.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9981,
+      "texture_variance": 0.0342,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\splits\\test\\0_benign\\neu_clean_scratches_68.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.0029,
+      "texture_variance": 0.0021,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\splits\\test\\1_defect\\neu_scratches_69.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9962,
+      "texture_variance": 0.0108,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\splits\\test\\0_benign\\neu_clean_scratches_69.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.0018,
+      "texture_variance": 0.0016,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\splits\\test\\1_defect\\neu_scratches_70.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9987,
+      "texture_variance": 0.0229,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\splits\\test\\0_benign\\neu_clean_scratches_70.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.4786,
+      "texture_variance": 0.0055,
+      "triage_label": "YELLOW",
+      "severity_score": 45.01,
+      "baseline_pred": 0,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\splits\\test\\1_defect\\neu_scratches_71.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9991,
+      "texture_variance": 0.0674,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\splits\\test\\0_benign\\neu_clean_scratches_71.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.3076,
+      "texture_variance": 0.0135,
+      "triage_label": "GREEN",
+      "severity_score": 16.66,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\splits\\test\\1_defect\\neu_scratches_72.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9985,
+      "texture_variance": 0.1047,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\splits\\test\\0_benign\\neu_clean_scratches_72.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.7504,
+      "texture_variance": 0.021,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\splits\\test\\1_defect\\neu_scratches_73.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9893,
+      "texture_variance": 0.0291,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\splits\\test\\0_benign\\neu_clean_scratches_73.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.0869,
+      "texture_variance": 0.0044,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\splits\\test\\1_defect\\neu_scratches_74.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9905,
+      "texture_variance": 0.0438,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\splits\\test\\0_benign\\neu_clean_scratches_74.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.9755,
+      "texture_variance": 0.0079,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\splits\\test\\1_defect\\neu_scratches_75.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9999,
+      "texture_variance": 0.0292,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\splits\\test\\0_benign\\neu_clean_scratches_75.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.0049,
+      "texture_variance": 0.0013,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\splits\\test\\1_defect\\neu_inclusion_16.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9987,
+      "texture_variance": 0.0313,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\splits\\test\\0_benign\\neu_clean_inclusion_16.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.0015,
+      "texture_variance": 0.0059,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\splits\\test\\1_defect\\neu_pitted_surface_16.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9194,
+      "texture_variance": 0.1851,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\splits\\test\\0_benign\\neu_clean_pitted_surface_16.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.0078,
+      "texture_variance": 0.002,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\splits\\test\\1_defect\\neu_inclusion_17.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9991,
+      "texture_variance": 0.0196,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\splits\\test\\0_benign\\neu_clean_inclusion_17.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.0013,
+      "texture_variance": 0.0016,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\splits\\test\\1_defect\\neu_pitted_surface_17.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9624,
+      "texture_variance": 0.252,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\splits\\test\\0_benign\\neu_clean_pitted_surface_17.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.004,
+      "texture_variance": 0.0022,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\splits\\test\\1_defect\\neu_inclusion_18.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9991,
+      "texture_variance": 0.0246,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\splits\\test\\0_benign\\neu_clean_inclusion_18.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.004,
+      "texture_variance": 0.0017,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\splits\\test\\1_defect\\neu_inclusion_19.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9977,
+      "texture_variance": 0.0348,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\splits\\test\\0_benign\\neu_clean_inclusion_19.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.0064,
+      "texture_variance": 0.0064,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\splits\\test\\1_defect\\neu_pitted_surface_19.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9934,
+      "texture_variance": 0.2324,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\splits\\test\\0_benign\\neu_clean_pitted_surface_19.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.0259,
+      "texture_variance": 0.0024,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\splits\\test\\1_defect\\neu_inclusion_20.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9875,
+      "texture_variance": 0.0064,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\splits\\test\\0_benign\\neu_clean_inclusion_20.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.0009,
+      "texture_variance": 0.0012,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    },
+    {
+      "path": "data\\splits\\test\\1_defect\\neu_pitted_surface_20.jpg",
+      "y_true": 1,
+      "cnn_confidence": 0.9961,
+      "texture_variance": 0.2244,
+      "triage_label": "YELLOW",
+      "severity_score": 50.0,
+      "baseline_pred": 1,
+      "hybrid_pred": 1
+    },
+    {
+      "path": "data\\splits\\test\\0_benign\\neu_clean_pitted_surface_20.jpg",
+      "y_true": 0,
+      "cnn_confidence": 0.0179,
+      "texture_variance": 0.0024,
+      "triage_label": "GREEN",
+      "severity_score": 16.54,
+      "baseline_pred": 0,
+      "hybrid_pred": 0
+    }
+  ]
+}

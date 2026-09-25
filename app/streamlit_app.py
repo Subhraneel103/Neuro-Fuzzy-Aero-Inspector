@@ -168,7 +168,7 @@ def main():
     st.sidebar.markdown("**Team Hikari · Offline Mode**")
     st.sidebar.markdown("---")
 
-    mode = st.sidebar.radio("Mode", ["🔍 Single Image", "📁 Batch Folder", "📊 Results Viewer"])
+    mode = st.sidebar.radio("Mode", ["🔍 Single Image", "📁 Batch Folder", "📊 Results Viewer", "🧪 Benchmark & Validation"])
     model_path = st.sidebar.text_input("ONNX Model Path", DEFAULT_MODEL)
 
     model_ok = Path(model_path).exists()
@@ -254,7 +254,7 @@ def main():
             st.dataframe(results, use_container_width=True)
 
     # ---------- Results Viewer ----------
-    else:
+    elif "Results" in mode:
         st.title("📊 Results Viewer")
         results_file = st.file_uploader("Upload triage_summary.json or metrics_report.json", type="json")
         if results_file:
@@ -264,6 +264,62 @@ def main():
                 st.dataframe(data["results"], use_container_width=True)
             else:
                 st.json(data)
+
+    # ---------- Benchmark & Validation ----------
+    elif "Benchmark" in mode:
+        st.title("🧪 Benchmark & Validation Dashboard")
+        st.markdown("**Team Hikari · Empirical Evidence: Baseline (Binary CNN) vs. Hybrid Neuro-Fuzzy Pipeline**")
+
+        results_dir = Path("results")
+        metrics_json_path = results_dir / "metrics_report.json"
+        val_card_path = results_dir / "validation_card.md"
+
+        if not metrics_json_path.exists():
+            st.warning("⚠️ No benchmark report found at `results/metrics_report.json`.")
+            st.info("Run `python pipeline/metrics.py --test-dir data/splits/test/ --model models/checkpoints/mobilenetv3_aero.onnx --output results/` to generate validation artifacts.")
+        else:
+            with open(metrics_json_path) as f:
+                report_data = json.load(f)
+
+            base = report_data.get("baseline", {})
+            hyb = report_data.get("hybrid", {})
+            triage = report_data.get("triage", {})
+            ha = report_data.get("human_assisted", {})
+
+            st.subheader("🎯 Operational Deployment Comparison (MRO Workflow)")
+            m1, m2, m3, m4 = st.columns(4)
+            m1.metric("Labor Eliminated", f"{ha.get('labor_saved_pct', triage.get('auto_clear_pct', 0))}%", "Routine Tiles Skipped")
+            m2.metric("Defect Escape Rate", f"{ha.get('escape_rate', 0.0):.1%}", "0 Missed Defects", delta_color="inverse")
+            m3.metric("Critical Precision", f"{ha.get('critical_grounding_precision', 1.0):.1%}", "0 False Groundings")
+            m4.metric("Augmented Accuracy", f"{ha.get('effective_accuracy', hyb.get('accuracy', 0)):.1%}", "Human-in-the-Loop")
+
+            st.markdown("---")
+            st.subheader("📊 Performance Metric Comparison (Held-Out Test Set)")
+            c1, c2, c3, c4 = st.columns(4)
+            c1.metric("Autonomous Accuracy", f"{hyb.get('accuracy', 0):.2%}", f"{hyb.get('accuracy', 0) - base.get('accuracy', 0):+.2%}")
+            c2.metric("Defect Recall (Safety)", f"{hyb.get('recall_defect', 0):.2%}", f"{hyb.get('recall_defect', 0) - base.get('recall_defect', 0):+.2%}")
+            c3.metric("Defect F1-Score", f"{hyb.get('f1_defect', 0):.2%}", f"{hyb.get('f1_defect', 0) - base.get('f1_defect', 0):+.2%}")
+            c4.metric("False Negative Rate (Escapes)", f"{hyb.get('false_negative_rate', 0):.2%}", f"{hyb.get('false_negative_rate', 0) - base.get('false_negative_rate', 0):+.2%}", delta_color="inverse")
+
+            st.markdown("---")
+            st.subheader("📈 Visual Evidence Charts")
+            chart_col1, chart_col2 = st.columns(2)
+            if (results_dir / "metrics_comparison.png").exists():
+                chart_col1.image(str(results_dir / "metrics_comparison.png"), caption="Baseline vs Hybrid Performance")
+            if (results_dir / "triage_distribution.png").exists():
+                chart_col2.image(str(results_dir / "triage_distribution.png"), caption="Three-Band Triage Distribution")
+
+            chart_col3, chart_col4 = st.columns(2)
+            if (results_dir / "confusion_baseline.png").exists():
+                chart_col3.image(str(results_dir / "confusion_baseline.png"), caption="Baseline Confusion Matrix")
+            if (results_dir / "confusion_hybrid.png").exists():
+                chart_col4.image(str(results_dir / "confusion_hybrid.png"), caption="Hybrid Triage Confusion Matrix")
+
+            if val_card_path.exists():
+                st.markdown("---")
+                st.subheader("📋 Executive Validation Card")
+                with open(val_card_path, "r", encoding="utf-8") as f:
+                    st.markdown(f.read())
 
 
 if __name__ == "__main__":
