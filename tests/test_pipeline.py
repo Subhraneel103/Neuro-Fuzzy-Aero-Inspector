@@ -594,7 +594,7 @@ class TestLambdaHandlerMock:
             spec = importlib.util.spec_from_file_location(
                 "handler", "aws/lambda/handler.py"
             )
-            handler_module = importlib.util.load_from_spec(spec)
+            handler_module = importlib.util.module_from_spec(spec)
             spec.loader.exec_module(handler_module)
 
             mock_event = {

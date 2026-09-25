@@ -18,6 +18,7 @@ Flow:
 import json
 import logging
 import os
+import tempfile
 import time
 import uuid
 from datetime import datetime, timezone
@@ -45,7 +46,8 @@ RED_THRESHOLD = float(os.environ.get("TRIAGE_RED_THRESHOLD", "70"))
 # Model config — ONNX model stored in S3 raw bucket, pulled once per cold start
 RAW_BUCKET = os.environ["RAW_BUCKET"]
 MODEL_S3_KEY = "models/mobilenetv3_aero.onnx"
-MODEL_LOCAL_PATH = "/tmp/mobilenetv3_aero.onnx"
+TMP_DIR = tempfile.gettempdir()
+MODEL_LOCAL_PATH = os.path.join(TMP_DIR, "mobilenetv3_aero.onnx")
 
 IMG_SIZE = (224, 224)
 IMAGENET_MEAN = np.array([0.485, 0.456, 0.406], dtype=np.float32)
@@ -86,6 +88,9 @@ def _load_fis():
     # Import here to avoid cold-start penalty if model is already loaded
     import sys
     sys.path.insert(0, "/var/task")
+    repo_root = str(Path(__file__).resolve().parent.parent.parent)
+    if repo_root not in sys.path:
+        sys.path.insert(0, repo_root)
     from fuzzy.fis_config import build_fis
     _fis_system = build_fis()
     log.info("FIS system loaded")
@@ -116,8 +121,8 @@ def compute_texture_variance(img_bgr: np.ndarray) -> float:
     gray = cv2.cvtColor(img_bgr, cv2.COLOR_BGR2GRAY)
     lap = cv2.Laplacian(gray, cv2.CV_64F)
     variance = float(lap.var())
-    # Normalize: empirical range 0–3000 for aerospace surface patches
-    normalized = min(variance / 3000.0, 1.0)
+    # Normalize: empirical range 0-800 for surface patches
+    normalized = min(variance / 800.0, 1.0)
     return normalized
 
 
@@ -236,7 +241,7 @@ def handler(event, context):
     ts = datetime.now(timezone.utc).isoformat()
 
     # Download image
-    local_img_path = f"/tmp/{image_uuid}.jpg"
+    local_img_path = os.path.join(TMP_DIR, f"{image_uuid}.jpg")
     s3_client.download_file(raw_bucket, raw_key, local_img_path)
 
     img_bgr = cv2.imread(local_img_path)
@@ -255,7 +260,7 @@ def handler(event, context):
 
     # Grad-CAM overlay
     overlay = generate_gradcam_overlay(img_bgr, triage_label)
-    local_overlay_path = f"/tmp/{image_uuid}_annotated.jpg"
+    local_overlay_path = os.path.join(TMP_DIR, f"{image_uuid}_annotated.jpg")
     cv2.imwrite(local_overlay_path, overlay)
 
     # S3 result keys
@@ -280,7 +285,7 @@ def handler(event, context):
     }
 
     # Save result JSON locally then upload
-    local_json_path = f"/tmp/{image_uuid}_result.json"
+    local_json_path = os.path.join(TMP_DIR, f"{image_uuid}_result.json")
     with open(local_json_path, "w") as f:
         json.dump(result, f, indent=2)
 

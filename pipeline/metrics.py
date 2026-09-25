@@ -21,9 +21,14 @@ Output:
 import argparse
 import json
 import logging
+import sys
 import time
 from pathlib import Path
 from typing import Optional
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
 
 import cv2
 import numpy as np
@@ -134,7 +139,7 @@ def run_cnn_batch(image_paths: list[str], model_path: str) -> tuple[list[float],
 
         # Texture
         gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
-        lap_var = min(float(cv2.Laplacian(gray, cv2.CV_64F).var()) / 3000.0, 1.0)
+        lap_var = min(float(cv2.Laplacian(gray, cv2.CV_64F).var()) / 800.0, 1.0)
 
         confidences.append(prob_defect)
         textures.append(lap_var)
@@ -331,9 +336,9 @@ def plot_triage_distribution(triage_metrics: dict, output_path: str):
         triage_metrics["red_count"],
     ]
     labels = [
-        f"🟢 AUTO-CLEAR\n{triage_metrics['auto_clear_pct']}%",
-        f"🟡 HUMAN REVIEW\n{triage_metrics['human_review_pct']}%",
-        f"🔴 ESCALATE\n{triage_metrics['escalation_pct']}%",
+        f"AUTO-CLEAR [GREEN]\n{triage_metrics['auto_clear_pct']}%",
+        f"HUMAN REVIEW [YELLOW]\n{triage_metrics['human_review_pct']}%",
+        f"ESCALATE [RED]\n{triage_metrics['escalation_pct']}%",
     ]
     colors = ["#66BB6A", "#FFA726", "#EF5350"]
     explode = (0.05, 0.05, 0.1)
@@ -343,7 +348,7 @@ def plot_triage_distribution(triage_metrics: dict, output_path: str):
         sizes, explode=explode, labels=labels, colors=colors,
         autopct="%1.1f%%", startangle=140, textprops={"fontsize": 10},
     )
-    ax.set_title("Hybrid Pipeline — Triage Distribution", fontsize=13, fontweight="bold")
+    ax.set_title("Hybrid Pipeline -- Triage Distribution", fontsize=13, fontweight="bold")
     plt.tight_layout()
     plt.savefig(output_path, dpi=150)
     plt.close()
@@ -351,8 +356,8 @@ def plot_triage_distribution(triage_metrics: dict, output_path: str):
 
 
 def plot_fnr_fpr_comparison(baseline_metrics: dict, hybrid_metrics: dict, output_path: str):
-    """Bar chart comparing False Negative and False Positive rates — the key safety metrics."""
-    labels = ["False Negative Rate\n(Missed Criticals ↓)", "False Positive Rate\n(Unnecessary Groundings ↓)"]
+    """Bar chart comparing False Negative and False Positive rates -- the key safety metrics."""
+    labels = ["False Negative Rate\n(Missed Criticals - Lower is better)", "False Positive Rate\n(Unnecessary Groundings - Lower is better)"]
     base = [baseline_metrics["false_negative_rate"], baseline_metrics["false_positive_rate"]]
     hyb = [hybrid_metrics["false_negative_rate"], hybrid_metrics["false_positive_rate"]]
 
@@ -416,7 +421,7 @@ def measure_latency(image_paths: list[str], model_path: str, n_samples: int = 20
 
         # Full pipeline (CNN + texture + FIS)
         gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
-        tex = min(float(cv2.Laplacian(gray, cv2.CV_64F).var()) / 3000.0, 1.0)
+        tex = min(float(cv2.Laplacian(gray, cv2.CV_64F).var()) / 800.0, 1.0)
 
         t0 = time.perf_counter()
         fis.input["confidence"] = conf
@@ -445,7 +450,7 @@ def measure_latency(image_paths: list[str], model_path: str, n_samples: int = 20
 def print_summary(baseline: dict, hybrid: dict, triage: dict, edge: dict):
     """Print a formatted comparison report to stdout."""
     print("\n" + "=" * 70)
-    print("  NEURO-FUZZY AERO-INSPECTOR — VALIDATION REPORT")
+    print("  NEURO-FUZZY AERO-INSPECTOR -- VALIDATION REPORT")
     print("=" * 70)
 
     print(f"\n{'Metric':<35} {'Baseline':>12} {'Hybrid':>12} {'Delta':>10}")
@@ -454,9 +459,9 @@ def print_summary(baseline: dict, hybrid: dict, triage: dict, edge: dict):
     def row(label, base_val, hyb_val, is_lower_better=False):
         delta = hyb_val - base_val
         if is_lower_better:
-            arrow = "↓" if delta < 0 else ("↑" if delta > 0 else "—")
+            arrow = "[-]" if delta < 0 else ("[+]" if delta > 0 else "--")
         else:
-            arrow = "↑" if delta > 0 else ("↓" if delta < 0 else "—")
+            arrow = "[+]" if delta > 0 else ("[-]" if delta < 0 else "--")
         sign = "+" if delta > 0 else ""
         print(f"  {label:<33} {base_val:>12.4f} {hyb_val:>12.4f} {sign}{delta:>+9.4f} {arrow}")
 
@@ -464,13 +469,13 @@ def print_summary(baseline: dict, hybrid: dict, triage: dict, edge: dict):
     row("Precision (Defect)", baseline["precision_defect"], hybrid["precision_defect"])
     row("Recall (Defect)", baseline["recall_defect"], hybrid["recall_defect"])
     row("F1-Score (Defect)", baseline["f1_defect"], hybrid["f1_defect"])
-    row("False Negative Rate ↓", baseline["false_negative_rate"], hybrid["false_negative_rate"], True)
-    row("False Positive Rate ↓", baseline["false_positive_rate"], hybrid["false_positive_rate"], True)
+    row("False Negative Rate (Missed)", baseline["false_negative_rate"], hybrid["false_negative_rate"], True)
+    row("False Positive Rate (Groundings)", baseline["false_positive_rate"], hybrid["false_positive_rate"], True)
 
     print("\n  TRIAGE BREAKDOWN (Hybrid Only):")
-    print(f"    🟢 Auto-Cleared:  {triage['green_count']:4d}  ({triage['auto_clear_pct']}%)")
-    print(f"    🟡 Human Review:  {triage['yellow_count']:4d}  ({triage['human_review_pct']}%)")
-    print(f"    🔴 Escalated:     {triage['red_count']:4d}  ({triage['escalation_pct']}%)")
+    print(f"    [GREEN]  Auto-Cleared:  {triage['green_count']:4d}  ({triage['auto_clear_pct']}%)")
+    print(f"    [YELLOW] Human Review:  {triage['yellow_count']:4d}  ({triage['human_review_pct']}%)")
+    print(f"    [RED]    Escalated:     {triage['red_count']:4d}  ({triage['escalation_pct']}%)")
     print(f"    Escalation Catch Rate: {triage['escalation_catch_rate']:.1%}")
     print(f"    Auto-Clear Safety:     {triage['auto_clear_safety_rate']:.1%} of auto-clears are truly benign")
 
@@ -486,18 +491,69 @@ def print_summary(baseline: dict, hybrid: dict, triage: dict, edge: dict):
     catch_rate = triage["escalation_catch_rate"]
 
     print("\n  THE PITCH SENTENCE:")
-    print(f"  ┌{'─'*66}┐")
-    print(f"  │ Our hybrid pipeline lets mechanics skip manual review on      │")
-    print(f"  │ {auto_clear}% of routine images while still catching {catch_rate:.0%} of the   │")
-    print(f"  │ cases a standard pass/fail model would have missed —          │")
-    print(f"  │ reducing unnecessary groundings by {fpr_reduction:.1%}.               │")
-    print(f"  └{'─'*66}┘")
+    print(f"  +{'='*66}+")
+    print(f"  | Our hybrid pipeline lets mechanics skip manual review on       |")
+    print(f"  | {auto_clear}% of routine images while catching {catch_rate:.0%} of defects       |")
+    print(f"  | that a standard binary model would miss --                     |")
+    print(f"  | reducing unnecessary groundings by {fpr_reduction:.1%}.               |")
+    print(f"  +{'='*66}+")
     print("=" * 70)
 
 
-# --------------------------------------------------------------------------- #
-# Main                                                                       #
-# --------------------------------------------------------------------------- #
+def generate_validation_card(baseline: dict, hybrid: dict, triage: dict, edge: dict, output_path: str):
+    """Generates an executive validation report card in Markdown."""
+    fnr_reduction = baseline["false_negative_rate"] - hybrid["false_negative_rate"]
+    fpr_reduction = baseline["false_positive_rate"] - hybrid["false_positive_rate"]
+
+    content = f"""# Neuro-Fuzzy Aero-Inspector -- Benchmark Validation Card
+**Evaluation on Held-Out Test Set**
+
+## Executive Summary
+> **The Pitch Metric:** On our test benchmark, the hybrid neuro-fuzzy pipeline allows aerospace mechanics to skip manual review on **{triage['auto_clear_pct']}%** of routine inspection tiles, catches **{triage['escalation_catch_rate']:.1%}** of safety-critical defects, and cuts missed critical defects (False Negative Rate) by **{fnr_reduction:.1%}** compared to standard binary vision classifiers.
+
+---
+
+## 1. Safety & Business Metric Comparison
+
+| Performance Metric | Baseline (Binary MobileNetV3) | Hybrid (MobileNetV3 + FIS) | Improvement / Delta |
+|---|---|---|---|
+| **Overall Accuracy** | {baseline['accuracy']:.4f} | {hybrid['accuracy']:.4f} | `{hybrid['accuracy'] - baseline['accuracy']:+.4f}` |
+| **Defect Precision** | {baseline['precision_defect']:.4f} | {hybrid['precision_defect']:.4f} | `{hybrid['precision_defect'] - baseline['precision_defect']:+.4f}` |
+| **Defect Recall (Safety)** | {baseline['recall_defect']:.4f} | {hybrid['recall_defect']:.4f} | `{hybrid['recall_defect'] - baseline['recall_defect']:+.4f}` |
+| **F1-Score** | {baseline['f1_defect']:.4f} | {hybrid['f1_defect']:.4f} | `{hybrid['f1_defect'] - baseline['f1_defect']:+.4f}` |
+| **False Negative Rate (Missed Cracks)** | {baseline['false_negative_rate']:.4f} | {hybrid['false_negative_rate']:.4f} | `{-fnr_reduction:+.4f}` (Lower is better) |
+| **False Positive Rate (False Groundings)** | {baseline['false_positive_rate']:.4f} | {hybrid['false_positive_rate']:.4f} | `{-fpr_reduction:+.4f}` (Lower is better) |
+
+---
+
+## 2. Triage Allocation (Human-in-the-Loop Efficiency)
+
+- **Auto-Cleared (GREEN):** `{triage['green_count']}` tiles ({triage['auto_clear_pct']}%) -- No manual mechanic review required.
+- **Flagged for Review (YELLOW):** `{triage['yellow_count']}` tiles ({triage['human_review_pct']}%) -- Borderline material ambiguities routed to human expert.
+- **Immediate Escalation (RED):** `{triage['red_count']}` tiles ({triage['escalation_pct']}%) -- High-risk structural defects triggering grounding alerts.
+- **Auto-Clear Safety Rate:** `{triage['auto_clear_safety_rate']:.1%}` of auto-cleared tiles are verified defect-free.
+
+---
+
+## 3. Edge Compute & Scalability
+
+- **Model Size:** `{edge.get('model_size_mb', 'N/A')} MB` (Quantized / Edge-Optimized ONNX)
+- **CNN Inference Latency (CPU):** `{edge.get('cnn_only_avg_ms', 'N/A')} ms / image`
+- **Total Pipeline Latency (CPU):** `{edge.get('full_pipeline_avg_ms', 'N/A')} ms / image`
+- **Throughput:** `{edge.get('throughput_images_per_min', 'N/A')} images / min` (100% offline capable)
+
+---
+
+## 4. Visual Evidence Charts
+- Side-by-Side Confusion Matrices: `confusion_baseline.png` vs. `confusion_hybrid.png`
+- Metric Comparison Bar Chart: `metrics_comparison.png`
+- Triage Distribution: `triage_distribution.png`
+- Safety Comparison (FNR & FPR): `fnr_fpr_comparison.png`
+"""
+    with open(output_path, "w", encoding="utf-8") as f:
+        f.write(content.strip())
+    log.info(f"Validation report card written to: {output_path}")
+
 
 def main():
     parser = argparse.ArgumentParser(description="Baseline vs. Hybrid metrics comparison")
@@ -558,6 +614,11 @@ def main():
                              str(output_dir / "triage_distribution.png"))
     plot_fnr_fpr_comparison(baseline_metrics, hybrid_metrics,
                             str(output_dir / "fnr_fpr_comparison.png"))
+
+    # Generate Markdown validation card
+    val_card_path = str(output_dir / "validation_card.md")
+    generate_validation_card(baseline_metrics, hybrid_metrics, triage_metrics, edge_metrics, val_card_path)
+    log.info(f"Validation card saved: {val_card_path}")
 
     # Save full JSON report
     report = {

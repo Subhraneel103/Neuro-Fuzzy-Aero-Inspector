@@ -11,8 +11,13 @@ Usage:
 import argparse
 import json
 import logging
+import sys
 import time
 from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
 
 import cv2
 import numpy as np
@@ -45,7 +50,7 @@ def preprocess(img_bgr: np.ndarray) -> np.ndarray:
 def compute_texture_variance(img_bgr: np.ndarray) -> float:
     gray = cv2.cvtColor(img_bgr, cv2.COLOR_BGR2GRAY)
     lap = cv2.Laplacian(gray, cv2.CV_64F)
-    return min(float(lap.var()) / 3000.0, 1.0)
+    return min(float(lap.var()) / 800.0, 1.0)
 
 
 # --------------------------------------------------------------------------- #
@@ -138,13 +143,12 @@ def process_image(image_path: str, model_path: str, save_overlay: bool = True) -
 
     if save_overlay:
         overlay = generate_overlay(img_bgr, label)
-        overlay_path = Path(image_path).with_suffix("") + "_triage.jpg"
+        overlay_path = Path(image_path).with_name(f"{Path(image_path).stem}_triage.jpg")
         cv2.imwrite(str(overlay_path), overlay)
         result["overlay_path"] = str(overlay_path)
 
-    EMOJI = {"GREEN": "🟢", "YELLOW": "🟡", "RED": "🔴"}
     log.info(
-        f"{EMOJI.get(label, '⬜')} [{label}] severity={severity_score:.1f} "
+        f"[{label}] severity={severity_score:.1f} "
         f"cnn={cnn_confidence:.3f} tex={texture_variance:.3f} ({elapsed_ms}ms)"
     )
     return result
