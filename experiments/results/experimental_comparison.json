@@ -1,0 +1,76 @@
+{
+  "aircraft_dataset": {
+    "dataset": "Aircraft Bodies (160 tiles)",
+    "total_images": 160,
+    "n_defects": 80,
+    "n_benign": 80,
+    "baseline_prod": {
+      "accuracy": 0.7438,
+      "recall": 0.7875,
+      "precision": 0.7241,
+      "fnr": 0.2125,
+      "missed_defects": 17
+    },
+    "hybrid_prod": {
+      "accuracy": 0.7188,
+      "recall": 0.9,
+      "precision": 0.6606,
+      "fnr": 0.1,
+      "missed_defects": 8,
+      "auto_cleared_pct": 31.9,
+      "clean_safety_rate": 0.8431
+    },
+    "experimental_hybrid": {
+      "accuracy": 0.6562,
+      "recall": 1.0,
+      "precision": 0.5926,
+      "f1": 0.7442,
+      "fnr": 0.0,
+      "fpr": 0.6875,
+      "missed_defects": 0,
+      "green_count": 25,
+      "yellow_count": 90,
+      "red_count": 45,
+      "auto_cleared_pct": 15.6,
+      "clean_safety_rate": 1.0,
+      "augmented_mro_accuracy": 95.62
+    }
+  },
+  "neu_dataset": {
+    "dataset": "NEU Metal Flaws (98 images)",
+    "total_images": 98,
+    "n_defects": 49,
+    "n_benign": 49,
+    "baseline_prod": {
+      "accuracy": 0.9388,
+      "recall": 1.0,
+      "precision": 0.8909,
+      "fnr": 0.0,
+      "missed_defects": 0
+    },
+    "hybrid_prod": {
+      "accuracy": 0.9184,
+      "recall": 1.0,
+      "precision": 0.8596,
+      "fnr": 0.0,
+      "missed_defects": 0,
+      "auto_cleared_pct": 41.8,
+      "clean_safety_rate": 1.0
+    },
+    "experimental_hybrid": {
+      "accuracy": 0.8571,
+      "recall": 1.0,
+      "precision": 0.7778,
+      "f1": 0.875,
+      "fnr": 0.0,
+      "fpr": 0.2857,
+      "missed_defects": 0,
+      "green_count": 35,
+      "yellow_count": 45,
+      "red_count": 18,
+      "auto_cleared_pct": 35.7,
+      "clean_safety_rate": 1.0,
+      "augmented_mro_accuracy": 100.0
+    }
+  }
+}
