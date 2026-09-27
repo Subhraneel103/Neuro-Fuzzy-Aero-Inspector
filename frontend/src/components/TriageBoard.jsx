@@ -68,8 +68,11 @@ function ReviewModal({ item, onClose, onDecision }) {
   async function decide(status) {
     setLoading(true);
     try {
-      await overrideTriage(item.inspection_id, item.batch_id, status, note);
-      onDecision(item.inspection_id, status);
+      // db_inspection_id is the actual key stored in the mock DB (bare filename).
+      // inspection_id may have a batchId:: prefix for React deduplication — do NOT use it here.
+      const dbId = item.db_inspection_id || item.inspection_id;
+      await overrideTriage(dbId, item.batch_id, status, note);
+      onDecision(item.inspection_id, status); // use the React key for state update
     } catch (err) {
       console.error('Override failed:', err);
       alert(`Override failed: ${err?.response?.data?.error || err.message}`);
@@ -86,7 +89,9 @@ function ReviewModal({ item, onClose, onDecision }) {
         <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100">
           <div>
             <h2 className="text-base font-semibold text-slate-800">Mechanic Review</h2>
-            <p className="text-xs text-slate-500 mt-0.5 font-mono truncate max-w-xs">{item.inspection_id}</p>
+            <p className="text-xs text-slate-500 mt-0.5 font-mono truncate max-w-xs">
+              {item.display_name || item.db_inspection_id || item.inspection_id}
+            </p>
           </div>
           <button onClick={onClose} className="p-1.5 rounded-lg hover:bg-slate-100 text-slate-400">
             <X size={18} />
@@ -300,16 +305,18 @@ function UploadZone({ onResults, loading, setLoading }) {
         // Prefix inspection_id with batchId so the same ZIP can be re-uploaded
         // without colliding with the previous run's Map keys in the board.
         const items = (data.results || []).map((r, i) => ({
+          // inspection_id: unique React key (batchId::filename) for deduplication
           inspection_id: `${data.batch_id}::${r.image_path || i}`,
+          // db_inspection_id: the key the mock DB actually stored (bare filename)
+          // This is what PATCH /api/triage/:id/override must receive.
+          db_inspection_id: r.image_path || `batch-${i}`,
           batch_id: data.batch_id,
           triage_band: r.triage_band,
           severity_score: r.severity_score,
           cnn_confidence: r.cnn_confidence,
           texture_variance: r.texture_variance,
           human_review_status: r.triage_band === 'GREEN' ? 'Benign' : r.triage_band === 'RED' ? 'Defect' : 'Pending',
-          // preview_url served by Express static: /uploads/batches/{batchId}/{filename}
           previewUrl: r.preview_url || null,
-          // Keep bare filename for display
           display_name: r.image_path,
         }));
         onResults(items);
