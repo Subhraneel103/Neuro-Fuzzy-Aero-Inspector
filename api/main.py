@@ -36,6 +36,13 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+# Load .env from project root so ONNX_MODEL_PATH (and others) can be set there
+try:
+    from dotenv import load_dotenv
+    load_dotenv(PROJECT_ROOT / ".env", override=False)
+except ImportError:
+    pass  # python-dotenv not installed — rely on shell env vars
+
 from fuzzy.fis_config import build_fis, get_membership_values, triage_label
 from pipeline.gradcam import apply_gradcam_overlay
 from pipeline.inference import (
@@ -70,7 +77,10 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-DEFAULT_MODEL_PATH = str(PROJECT_ROOT / "models" / "checkpoints" / "mobilenetv3_aero.onnx")
+# Model path: prefer ONNX_MODEL_PATH env var, fall back to mobilenetv3_aircraft.onnx
+_default_onnx = str(PROJECT_ROOT / "models" / "checkpoints" / "mobilenetv3_aircraft.onnx")
+DEFAULT_MODEL_PATH = os.environ.get("ONNX_MODEL_PATH", _default_onnx)
+log.info(f"[model] Using ONNX model: {DEFAULT_MODEL_PATH}")
 
 # Cache FIS system simulation
 _fis_instance = None
