@@ -155,7 +155,9 @@ export async function inspectBatch(req, res) {
   const { aircraft_id: aircraftId = "TAIL-UNKNOWN" } = req.body;
   const concurrency = Math.min(parseInt(req.body.concurrency, 10) || 3, 10); // Cap at 10
   const batchId = uuidv4();
-  const extractDir = path.join(TEMP_DIR, batchId);
+  // Use a persistent folder under uploads/ so images can be served statically
+  // for thumbnail previews in the frontend. NOT cleaned up after response.
+  const extractDir = path.join(UPLOADS_DIR, "batches", batchId);
 
   try {
     // 1. Extract ZIP to temp directory
@@ -168,7 +170,7 @@ export async function inspectBatch(req, res) {
     const imagePaths = allFiles.filter((f) => isValidImageFile(f));
 
     if (imagePaths.length === 0) {
-      cleanupDir(extractDir);
+      cleanupDir(extractDir); // empty zip — safe to clean up
       return res.status(400).json({
         error: "No valid images found in ZIP. Supported: .jpg, .jpeg, .png, .bmp, .tiff",
       });
@@ -241,22 +243,31 @@ export async function inspectBatch(req, res) {
     savePromises.push(saveBatchSummary(batchId, summary, total));
     await Promise.allSettled(savePromises);
 
-    // 6. Cleanup
-    cleanupDir(extractDir);
+    // 6. Batch images are kept in uploads/batches/{batchId}/ so the frontend
+    //    can fetch them as thumbnails via /uploads/batches/{batchId}/{filename}.
+    //    The ZIP upload itself (req.file) can be cleaned up immediately.
+    if (req.file?.path) {
+      fs.rm(req.file.path, { force: true }, () => {});
+    }
 
     // 7. Respond with aggregated summary + per-image results
     return res.status(201).json({
       message: "Batch inspection complete",
       batch_id: batchId,
       summary,
-      results: results.map((r) => ({
-        image_path: path.basename(r.source_path || r.image_path),
-        triage_band: r.triage_band,
-        severity_score: r.severity_score,
-        cnn_confidence: r.cnn_confidence,
-        texture_variance: r.texture_variance,
-        inference_ms: r.inference_ms,
-      })),
+      results: results.map((r) => {
+        const filename = path.basename(r.source_path || r.image_path);
+        return {
+          image_path: filename,
+          // Served by Express static: GET /uploads/batches/{batchId}/{filename}
+          preview_url: `/uploads/batches/${batchId}/${filename}`,
+          triage_band: r.triage_band,
+          severity_score: r.severity_score,
+          cnn_confidence: r.cnn_confidence,
+          texture_variance: r.texture_variance,
+          inference_ms: r.inference_ms,
+        };
+      }),
       errors,
     });
   } catch (err) {

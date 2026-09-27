@@ -38,11 +38,20 @@ const allowedOrigins = (process.env.CORS_ORIGINS || "http://localhost:3000")
   .split(",")
   .map((o) => o.trim());
 
+// In dev, auto-allow any localhost origin regardless of port so Vite's
+// auto-port-fallback (5173 → 5174 → 5175…) never causes CORS failures.
+const IS_DEV = process.env.NODE_ENV !== "production";
+const localhostPattern = /^https?:\/\/localhost(:\d+)?$/;
+
 app.use(
   cors({
     origin: (origin, cb) => {
-      // Allow requests with no origin (Postman, curl, server-to-server)
-      if (!origin || allowedOrigins.includes(origin)) return cb(null, true);
+      // No origin → Postman / curl / server-to-server → always allow
+      if (!origin) return cb(null, true);
+      // Localhost wildcard in dev
+      if (IS_DEV && localhostPattern.test(origin)) return cb(null, true);
+      // Explicit allow-list
+      if (allowedOrigins.includes(origin)) return cb(null, true);
       cb(new Error(`CORS: origin '${origin}' not allowed`));
     },
     credentials: true,

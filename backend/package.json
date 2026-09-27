@@ -37,6 +37,6 @@
       "uploads/**/*",
       "node_modules/*"
     ],
-    "ext": "js,mjs,json"
+    "ext": "js,mjs,json,env"
   }
 }

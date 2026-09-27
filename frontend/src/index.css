@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  body {
+    @apply bg-slate-50 text-slate-800 antialiased;
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4 { @apply font-semibold tracking-tight; }
+}
+
+@layer components {
+  /* ── Upload Drop Zone ── */
+  .drop-zone {
+    @apply border-2 border-dashed border-slate-300 rounded-xl bg-white
+           flex flex-col items-center justify-center gap-3
+           cursor-pointer transition-all duration-200
+           hover:border-blue-400 hover:bg-blue-50;
+  }
+  .drop-zone.active {
+    @apply border-blue-500 bg-blue-50 ring-2 ring-blue-200;
+  }
+
+  /* ── Kanban Column ── */
+  .kanban-col {
+    @apply flex flex-col gap-3 min-h-[18rem] bg-white border border-slate-200
+           rounded-xl p-4 shadow-sm;
+  }
+
+  /* ── Triage Badge ── */
+  .badge-green  { @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800; }
+  .badge-yellow { @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800; }
+  .badge-red    { @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800; }
+
+  /* ── Stat Card ── */
+  .stat-card {
+    @apply bg-white border border-slate-200 rounded-xl p-6 shadow-sm
+           flex flex-col gap-1;
+  }
+
+  /* ── Primary Button ── */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg
+           bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium
+           transition-colors duration-150 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg
+           border border-slate-200 hover:bg-slate-100 text-slate-700
+           text-sm font-medium transition-colors duration-150;
+  }
+  .btn-success {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg
+           bg-green-600 hover:bg-green-700 text-white text-sm font-medium
+           transition-colors duration-150;
+  }
+  .btn-danger {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg
+           bg-red-600 hover:bg-red-700 text-white text-sm font-medium
+           transition-colors duration-150;
+  }
+}
