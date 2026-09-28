@@ -62,9 +62,9 @@
     "n_samples": 20,
     "cnn_only_avg_ms": 1.4,
     "cnn_only_p95_ms": 1.7,
-    "full_pipeline_avg_ms": 3.0,
-    "full_pipeline_p95_ms": 3.9,
-    "throughput_images_per_min": 20117.0,
+    "full_pipeline_avg_ms": 3.1,
+    "full_pipeline_p95_ms": 3.6,
+    "throughput_images_per_min": 19500.0,
     "model_size_mb": 6.09
   },
   "per_image": [

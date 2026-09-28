@@ -29,9 +29,18 @@ IMG_SIZE = (224, 224)
 IMAGENET_MEAN = np.array([0.485, 0.456, 0.406], dtype=np.float32)
 IMAGENET_STD = np.array([0.229, 0.224, 0.225], dtype=np.float32)
 
-DEFAULT_MODEL_PATH = "models/checkpoints/mobilenetv3_aero.onnx"
+DEFAULT_MODEL_PATH = "models/checkpoints/mobilenetv3_aircraft.onnx"
+DEFAULT_TEXTURE_SCALE = 150.0
 GREEN_THRESHOLD = 30.0
 RED_THRESHOLD = 70.0
+
+def get_texture_scale_for_model(model_path: str) -> float:
+    """Returns calibrated texture variance normalisation scale based on model profile."""
+    p = str(model_path).lower()
+    if "aero" in p or "neu" in p or "steel" in p:
+        return 800.0
+    return 150.0
+
 
 
 # --------------------------------------------------------------------------- #
@@ -47,10 +56,10 @@ def preprocess(img_bgr: np.ndarray) -> np.ndarray:
     return np.expand_dims(img_chw, axis=0)
 
 
-def compute_texture_variance(img_bgr: np.ndarray) -> float:
+def compute_texture_variance(img_bgr: np.ndarray, texture_scale: float = DEFAULT_TEXTURE_SCALE) -> float:
     gray = cv2.cvtColor(img_bgr, cv2.COLOR_BGR2GRAY)
     lap = cv2.Laplacian(gray, cv2.CV_64F)
-    return min(float(lap.var()) / 800.0, 1.0)
+    return min(float(lap.var()) / float(texture_scale), 1.0)
 
 
 # --------------------------------------------------------------------------- #
@@ -121,14 +130,22 @@ def generate_overlay(img_bgr: np.ndarray, triage_label: str) -> np.ndarray:
 # Single image pipeline                                                       #
 # --------------------------------------------------------------------------- #
 
-def process_image(image_path: str, model_path: str, save_overlay: bool = True) -> dict:
+def process_image(
+    image_path: str,
+    model_path: str = DEFAULT_MODEL_PATH,
+    save_overlay: bool = True,
+    texture_scale: float = None,
+) -> dict:
     t0 = time.time()
     img_bgr = cv2.imread(image_path)
     if img_bgr is None:
         raise ValueError(f"Cannot read image: {image_path}")
 
+    if texture_scale is None:
+        texture_scale = get_texture_scale_for_model(model_path)
+
     cnn_confidence = run_cnn(img_bgr, model_path)
-    texture_variance = compute_texture_variance(img_bgr)
+    texture_variance = compute_texture_variance(img_bgr, texture_scale)
     severity_score, label = run_triage(cnn_confidence, texture_variance)
     elapsed_ms = round((time.time() - t0) * 1000, 1)
 
@@ -158,7 +175,14 @@ def process_image(image_path: str, model_path: str, save_overlay: bool = True) -
 # Batch folder mode                                                           #
 # --------------------------------------------------------------------------- #
 
-def process_folder(folder_path: str, model_path: str, output_dir: str = "results") -> list[dict]:
+def process_folder(
+    folder_path: str,
+    model_path: str = DEFAULT_MODEL_PATH,
+    output_dir: str = "results",
+    texture_scale: float = None,
+) -> list[dict]:
+    if texture_scale is None:
+        texture_scale = get_texture_scale_for_model(model_path)
     folder = Path(folder_path)
     output = Path(output_dir)
     output.mkdir(parents=True, exist_ok=True)
@@ -171,7 +195,7 @@ def process_folder(folder_path: str, model_path: str, output_dir: str = "results
 
     for img_path in images:
         try:
-            result = process_image(str(img_path), model_path)
+            result = process_image(str(img_path), model_path, texture_scale=texture_scale)
             results.append(result)
         except Exception as e:
             log.error(f"Failed to process {img_path}: {e}")

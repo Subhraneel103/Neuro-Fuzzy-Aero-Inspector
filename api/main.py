@@ -40,6 +40,7 @@ if str(PROJECT_ROOT) not in sys.path:
 try:
     from dotenv import load_dotenv
     load_dotenv(PROJECT_ROOT / ".env", override=False)
+    load_dotenv(PROJECT_ROOT / "backend" / ".env", override=False)
 except ImportError:
     pass  # python-dotenv not installed — rely on shell env vars
 
@@ -49,6 +50,7 @@ from pipeline.inference import (
     GREEN_THRESHOLD,
     RED_THRESHOLD,
     compute_texture_variance,
+    get_texture_scale_for_model,
     load_model,
     preprocess,
 )
@@ -239,8 +241,11 @@ async def inspect_surface_image(
     probs = exp_logits / exp_logits.sum()
     cnn_confidence = float(probs[1]) if len(probs) > 1 else float(probs[0])
 
-    # 2. Laplacian Texture Variance
-    texture_variance = compute_texture_variance(img_bgr)
+    # 2. Laplacian Texture Variance (calibrated for aircraft aluminium: scale=150.0)
+    texture_scale = float(
+        os.environ.get("TEXTURE_SCALE", get_texture_scale_for_model(DEFAULT_MODEL_PATH))
+    )
+    texture_variance = compute_texture_variance(img_bgr, texture_scale=texture_scale)
 
     # 3. Fuzzy Inference Triage
     fis = get_cached_fis()

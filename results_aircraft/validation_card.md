@@ -32,8 +32,8 @@
 
 - **Model Size:** `6.09 MB` (Quantized / Edge-Optimized ONNX)
 - **CNN Inference Latency (CPU):** `1.4 ms / image`
-- **Total Pipeline Latency (CPU):** `3.0 ms / image`
-- **Throughput:** `20117.0 images / min` (100% offline capable)
+- **Total Pipeline Latency (CPU):** `3.1 ms / image`
+- **Throughput:** `19500.0 images / min` (100% offline capable)
 
 ---
 
