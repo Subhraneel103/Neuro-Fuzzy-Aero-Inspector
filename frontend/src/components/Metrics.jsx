@@ -7,7 +7,7 @@ import {
   Target, Zap, Users, AlertCircle, TrendingDown,
   CheckCircle2, Info, RefreshCw, Loader2,
 } from 'lucide-react';
-import { fetchMetrics } from '../api';
+import { fetchMetrics, fetchSessionMetrics } from '../api';
 
 // ─── Static benchmark data ─────────────────────────────────────────────────────
 
@@ -282,25 +282,133 @@ function BenchmarkTable() {
   );
 }
 
+// ─── Session Breakdown Table ──────────────────────────────────────────────────
+
+function SessionBreakdownTable({ rows, loading }) {
+  if (loading) {
+    return (
+      <div className="bg-white border border-slate-200 rounded-xl p-8 flex items-center justify-center shadow-sm">
+        <Loader2 size={20} className="text-blue-500 animate-spin mr-2" />
+        <span className="text-sm text-slate-500">Loading session history…</span>
+      </div>
+    );
+  }
+
+  if (!rows || rows.length === 0) {
+    return (
+      <div className="bg-white border border-slate-200 rounded-xl p-8 text-center shadow-sm">
+        <p className="text-sm text-slate-400">No sessions recorded yet. Upload images on the Triage Board to get started.</p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+      <div className="px-6 py-4 border-b border-slate-100">
+        <h3 className="text-base font-semibold text-slate-800">Session-by-Session Breakdown</h3>
+        <p className="text-xs text-slate-500 mt-0.5">Each row represents one inspection session. Newest first.</p>
+      </div>
+      <div className="overflow-x-auto">
+        <table className="w-full text-sm">
+          <thead>
+            <tr className="bg-slate-50 text-xs text-slate-500 uppercase tracking-wide">
+              {['Session', 'Date', 'Total', 'Auto-Cleared', 'Human Review', 'Defect', 'Reviewed'].map(h => (
+                <th key={h} className="px-4 py-3 text-left font-medium">{h}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row, i) => {
+              const reviewed = row.benign + row.defect;
+              const reviewPct = row.total > 0 ? Math.round((reviewed / row.total) * 100) : 0;
+              return (
+                <tr key={row.sessionId} className={`border-t border-slate-100 ${i % 2 === 1 ? 'bg-slate-50/40' : ''}`}>
+                  <td className="px-4 py-3">
+                    <span className="text-xs font-semibold text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-full">
+                      {row.label}
+                    </span>
+                  </td>
+                  <td className="px-4 py-3 text-xs text-slate-500">
+                    {new Date(row.createdAt).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })}
+                  </td>
+                  <td className="px-4 py-3 font-mono font-bold text-slate-700">{row.total}</td>
+                  <td className="px-4 py-3">
+                    <span className="font-mono font-semibold text-green-700">{row.green}</span>
+                    <span className="text-xs text-slate-400 ml-1">({row.total > 0 ? Math.round((row.green/row.total)*100) : 0}%)</span>
+                  </td>
+                  <td className="px-4 py-3">
+                    <span className="font-mono font-semibold text-yellow-700">{row.yellow}</span>
+                    <span className="text-xs text-slate-400 ml-1">({row.total > 0 ? Math.round((row.yellow/row.total)*100) : 0}%)</span>
+                  </td>
+                  <td className="px-4 py-3">
+                    <span className="font-mono font-semibold text-red-700">{row.red}</span>
+                    <span className="text-xs text-slate-400 ml-1">({row.total > 0 ? Math.round((row.red/row.total)*100) : 0}%)</span>
+                  </td>
+                  <td className="px-4 py-3">
+                    <div className="flex items-center gap-2">
+                      <div className="flex-1 h-1.5 bg-slate-100 rounded-full overflow-hidden w-16">
+                        <div className="h-1.5 bg-blue-500 rounded-full" style={{ width: `${reviewPct}%` }} />
+                      </div>
+                      <span className="text-xs font-mono text-slate-600">{reviewPct}%</span>
+                    </div>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+          {/* Global totals footer */}
+          {rows.length > 1 && (() => {
+            const totals = rows.reduce((acc, r) => ({
+              total: acc.total + r.total,
+              green: acc.green + r.green,
+              yellow: acc.yellow + r.yellow,
+              red: acc.red + r.red,
+            }), { total: 0, green: 0, yellow: 0, red: 0 });
+            return (
+              <tfoot>
+                <tr className="border-t-2 border-slate-200 bg-slate-50 font-semibold">
+                  <td className="px-4 py-3 text-xs text-slate-600 uppercase">All Sessions</td>
+                  <td className="px-4 py-3 text-xs text-slate-400">{rows.length} sessions</td>
+                  <td className="px-4 py-3 font-mono font-bold text-slate-800">{totals.total}</td>
+                  <td className="px-4 py-3 font-mono font-bold text-green-700">{totals.green}</td>
+                  <td className="px-4 py-3 font-mono font-bold text-yellow-700">{totals.yellow}</td>
+                  <td className="px-4 py-3 font-mono font-bold text-red-700">{totals.red}</td>
+                  <td className="px-4 py-3 text-xs text-slate-400">—</td>
+                </tr>
+              </tfoot>
+            );
+          })()}
+        </table>
+      </div>
+    </div>
+  );
+}
+
 // ─── Main Metrics Page ────────────────────────────────────────────────────────
 
-export default function Metrics() {
-  const [liveMetrics, setLiveMetrics] = useState(null);
+export default function Metrics({ refreshKey = 0 }) {
+  const [liveMetrics, setLiveMetrics]       = useState(null);
   const [metricsLoading, setMetricsLoading] = useState(false);
+  const [sessionRows, setSessionRows]       = useState([]);
+  const [sessionLoading, setSessionLoading] = useState(false);
 
   async function loadMetrics() {
     setMetricsLoading(true);
+    setSessionLoading(true);
     try {
-      const data = await fetchMetrics();
-      setLiveMetrics(data);
+      const [metrics, sessions] = await Promise.all([fetchMetrics(), fetchSessionMetrics()]);
+      setLiveMetrics(metrics);
+      setSessionRows(sessions);
     } catch (err) {
-      console.warn('Could not fetch live metrics:', err.message);
+      console.warn('Could not fetch metrics:', err.message);
     } finally {
       setMetricsLoading(false);
+      setSessionLoading(false);
     }
   }
 
-  useEffect(() => { loadMetrics(); }, []);
+  // Re-fetch whenever refreshKey changes (tab switch or new upload)
+  useEffect(() => { loadMetrics(); }, [refreshKey]);
 
   return (
     <div className="space-y-8">
@@ -347,12 +455,18 @@ export default function Metrics() {
 
       {/* Live session metrics */}
       <div>
-        <h2 className="text-xs font-semibold text-slate-500 uppercase tracking-widest mb-3">Live Session Data</h2>
+        <h2 className="text-xs font-semibold text-slate-500 uppercase tracking-widest mb-3">Live Global Totals</h2>
         <LiveMetricsPanel
           metrics={liveMetrics}
           loading={metricsLoading}
           onRefresh={loadMetrics}
         />
+      </div>
+
+      {/* Session-by-session breakdown */}
+      <div>
+        <h2 className="text-xs font-semibold text-slate-500 uppercase tracking-widest mb-3">Session History</h2>
+        <SessionBreakdownTable rows={sessionRows} loading={sessionLoading} />
       </div>
     </div>
   );

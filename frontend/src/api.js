@@ -5,6 +5,17 @@ const api = axios.create({
   timeout: 120_000,
 });
 
+/* ── Sessions ── */
+export async function createSession() {
+  const { data } = await api.post('/sessions');
+  return data; // { session_id, label, created_at }
+}
+
+export async function fetchSessions() {
+  const { data } = await api.get('/sessions');
+  return data;
+}
+
 /* ── Inspect ── */
 export async function inspectSingle(formData, onUploadProgress) {
   const { data } = await api.post('/inspect/single', formData, {
@@ -35,6 +46,11 @@ export async function overrideTriage(inspectionId, batchId, status, reviewerNote
 /* ── Metrics ── */
 export async function fetchMetrics() {
   const { data } = await api.get('/metrics');
+  return data;
+}
+
+export async function fetchSessionMetrics() {
+  const { data } = await api.get('/metrics/sessions');
   return data;
 }
 

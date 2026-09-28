@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useState, useCallback } from 'react';
 import { Plane, BarChart3, Menu, X } from 'lucide-react';
 import TriageBoard from './components/TriageBoard';
 import Metrics from './components/Metrics';
+import { createSession } from './api';
 
 const NAV_ITEMS = [
   { id: 'triage',  label: 'Inspection Triage', icon: Plane },
@@ -11,6 +12,55 @@ const NAV_ITEMS = [
 export default function App() {
   const [activePage, setActivePage] = useState('triage');
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  // ── Session state lifted here so it survives tab switches ──────────────────
+  const [session, setSession]          = useState(null); // { session_id, label }
+  const [creatingSession, setCreating] = useState(false);
+
+  // Triage board items also lifted so they survive tab switches
+  const [triageItems, setTriageItems]  = useState([]);
+
+  // Metrics refresh trigger — incremented whenever we navigate to metrics tab
+  // or when triage items change, so Metrics auto-refreshes
+  const [metricsKey, setMetricsKey] = useState(0);
+
+  const handleCreateSession = useCallback(async () => {
+    setCreating(true);
+    try {
+      const newSession = await createSession();
+      setSession(newSession);
+      setTriageItems([]); // Clear the board only on explicit "New Session"
+    } catch (err) {
+      alert(`Failed to create session: ${err?.response?.data?.error || err.message}`);
+    } finally {
+      setCreating(false);
+    }
+  }, []);
+
+  function handleNavChange(id) {
+    setActivePage(id);
+    // Refresh metrics whenever the user switches to the metrics tab
+    if (id === 'metrics') setMetricsKey(k => k + 1);
+    setMobileOpen(false);
+  }
+
+  // Called by TriageBoard when new items arrive — also triggers a metrics refresh
+  const addTriageItems = useCallback((newItems) => {
+    setTriageItems(prev => {
+      const map = new Map(prev.map(i => [i.inspection_id, i]));
+      newItems.forEach(i => map.set(i.inspection_id, i));
+      return [...map.values()];
+    });
+    // Live-refresh the metrics panel so it reflects the new upload
+    setMetricsKey(k => k + 1);
+  }, []);
+
+  const handleDecision = useCallback((inspectionId, newStatus) => {
+    setTriageItems(prev =>
+      prev.map(i => i.inspection_id === inspectionId ? { ...i, human_review_status: newStatus } : i)
+    );
+    setMetricsKey(k => k + 1); // refresh metrics on every human override too
+  }, []);
 
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col">
@@ -38,7 +88,7 @@ export default function App() {
             {NAV_ITEMS.map(({ id, label, icon: Icon }) => (
               <button
                 key={id}
-                onClick={() => setActivePage(id)}
+                onClick={() => handleNavChange(id)}
                 className={[
                   'flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-colors',
                   activePage === id
@@ -67,7 +117,7 @@ export default function App() {
             {NAV_ITEMS.map(({ id, label, icon: Icon }) => (
               <button
                 key={id}
-                onClick={() => { setActivePage(id); setMobileOpen(false); }}
+                onClick={() => handleNavChange(id)}
                 className={[
                   'w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium mt-1 transition-colors',
                   activePage === id
@@ -83,10 +133,29 @@ export default function App() {
         )}
       </header>
 
-      {/* ── Page Content ── */}
+      {/* ── Page Content ──
+          Both pages are ALWAYS mounted but only one is visible.
+          This preserves all component state (scroll position, open modals, etc.)
+          across tab switches without losing anything. ── */}
       <main className="flex-1 max-w-screen-xl w-full mx-auto px-4 sm:px-6 py-8">
-        {activePage === 'triage'  && <TriageBoard />}
-        {activePage === 'metrics' && <Metrics />}
+
+        {/* Triage Board — hidden via CSS, never unmounted */}
+        <div className={activePage === 'triage' ? '' : 'hidden'}>
+          <TriageBoard
+            session={session}
+            creatingSession={creatingSession}
+            onCreateSession={handleCreateSession}
+            items={triageItems}
+            onAddItems={addTriageItems}
+            onDecision={handleDecision}
+          />
+        </div>
+
+        {/* Metrics — hidden via CSS, never unmounted; refreshKey forces re-fetch */}
+        <div className={activePage === 'metrics' ? '' : 'hidden'}>
+          <Metrics refreshKey={metricsKey} />
+        </div>
+
       </main>
 
       {/* ── Footer ── */}

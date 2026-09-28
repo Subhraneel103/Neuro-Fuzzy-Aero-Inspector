@@ -10,7 +10,7 @@
 import { Router } from "express";
 import { uploadSingleImage, uploadZip } from "../middleware/upload.js";
 import { inspectSingle, inspectBatch } from "../controllers/inspectController.js";
-import { _debugGetStore } from "../services/dynamoService.js";
+import { _debugGetStore } from "../services/mongoService.js";
 
 const router = Router();
 
@@ -64,14 +64,14 @@ router.post("/batch", (req, res, next) => {
  *
  * Disabled in production (returns 403).
  */
-router.get("/debug-db", (req, res) => {
+router.get("/debug-db", async (req, res) => {
   if (process.env.NODE_ENV === "production") {
     return res.status(403).json({ error: "Debug endpoint disabled in production." });
   }
 
-  const store = _debugGetStore();
+  const store = await _debugGetStore();
   return res.status(200).json({
-    note: "In-memory mock DB contents. Resets on every server restart.",
+    note: "MongoDB records for current deployment.",
     record_count: store.length,
     tip: "Use batch_id + inspection_id from any record below as PATCH /api/triage/:inspection_id/override body.",
     records: store,

@@ -3,8 +3,11 @@
  * Neuro-Fuzzy Aero-Inspector — Upload & Inspection Controller
  *
  * Handles:
- *  POST /api/inspect/single  → Single image upload → ML inference → DynamoDB
- *  POST /api/inspect/batch   → ZIP upload → extract → parallel ML → DynamoDB
+ *  POST /api/inspect/single  → Single image upload → ML inference → MongoDB
+ *  POST /api/inspect/batch   → ZIP upload → extract → parallel ML → MongoDB
+ *
+ * BOTH endpoints require a `session_id` field in the multipart body.
+ * The frontend generates this via POST /api/sessions before uploading.
  */
 
 import path from "path";
@@ -17,7 +20,7 @@ import { runInference } from "../utils/pythonBridge.js";
 import {
   saveInspection,
   saveBatchSummary,
-} from "../services/dynamoService.js";
+} from "../services/mongoService.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -36,10 +39,6 @@ function isValidImageFile(filename) {
   return VALID_IMAGE_EXTENSIONS.has(path.extname(filename).toLowerCase());
 }
 
-/**
- * Cleans up a temporary extraction directory after processing.
- * Non-fatal — logs error and continues if removal fails.
- */
 function cleanupDir(dirPath) {
   fs.rm(dirPath, { recursive: true, force: true }, (err) => {
     if (err) console.warn(`[Cleanup] Could not remove temp dir ${dirPath}:`, err.message);
@@ -48,14 +47,9 @@ function cleanupDir(dirPath) {
 
 /**
  * Maps a triage band to an initial human_review_status.
- *
- *  GREEN  → "Benign"   Auto-cleared by the FIS — no human action needed.
- *  YELLOW → "Pending"  Ambiguous material signature — mechanic must review.
- *  RED    → "Defect"   Critical defect confirmed by high CNN + high texture —
- *                       immediately escalated, no review queue required.
- *
- * @param {"GREEN"|"YELLOW"|"RED"} triageBand
- * @returns {"Benign"|"Pending"|"Defect"}
+ *  GREEN  → "Benign"   Auto-cleared by the FIS
+ *  YELLOW → "Pending"  Mechanic must review
+ *  RED    → "Defect"   Immediately escalated
  */
 function resolveReviewStatus(triageBand) {
   switch (triageBand) {
@@ -67,118 +61,105 @@ function resolveReviewStatus(triageBand) {
 }
 
 // ─── POST /api/inspect/single ─────────────────────────────────────────────────
-/**
- * Accepts a single .jpg/.png image, runs ML inference, persists to DynamoDB.
- *
- * Expected multipart fields:
- *   file        — image file (required)
- *   aircraft_id — tail number string (optional, default "TAIL-UNKNOWN")
- */
 export async function inspectSingle(req, res) {
   if (!req.file) {
     return res.status(400).json({ error: "No image file uploaded. Use field name 'file'." });
   }
 
-  const { aircraft_id: aircraftId = "TAIL-UNKNOWN" } = req.body;
-  const imagePath = req.file.path; // Absolute path saved by multer
+  const { aircraft_id: aircraftId = "TAIL-UNKNOWN", session_id: sessionId } = req.body;
+
+  if (!sessionId) {
+    return res.status(400).json({
+      error: "Missing required field: session_id. Call POST /api/sessions first.",
+    });
+  }
+
+  const imagePath = req.file.path;
 
   try {
     // 1. Run ML inference via Python bridge
     const mlResult = await runInference(imagePath, aircraftId);
 
-    // 2. Build DynamoDB record
-    //
-    // In mock mode dynamoService uses path.basename(image_path) as the
-    // stable inspection_id so you always know the key up front.
-    // In real DynamoDB mode the UUID is used as the sort key.
-    const inspectionId = uuidv4();              // UUID for real DynamoDB
-    const stableId     = path.basename(imagePath); // filename for mock DB
-    const effectiveId  = process.env.USE_DYNAMO_LOCAL === "true" ? stableId : inspectionId;
+    // 2. stable filename used as the DB inspection key
+    const stableId = path.basename(imagePath);
 
     const record = {
-      batch_id: "single",
-      inspection_id: inspectionId,   // mock saveInspection ignores this and uses filename
-      image_path: imagePath,
-      triage_band: mlResult.triage_band,
-      severity_score: mlResult.severity_score,
-      cnn_confidence: mlResult.cnn_confidence,
-      texture_variance: mlResult.texture_variance,
-      aircraft_id: mlResult.aircraft_id || aircraftId,
-      inference_ms: mlResult.inference_ms,
+      session_id:          sessionId,
+      batch_id:            "single",
+      inspection_id:       stableId,
+      image_path:          imagePath,
+      triage_band:         mlResult.triage_band,
+      severity_score:      mlResult.severity_score,
+      cnn_confidence:      mlResult.cnn_confidence,
+      texture_variance:    mlResult.texture_variance,
+      aircraft_id:         mlResult.aircraft_id || aircraftId,
+      inference_ms:        mlResult.inference_ms,
       human_review_status: resolveReviewStatus(mlResult.triage_band),
     };
 
-    // 3. Save to DynamoDB
+    // 3. Persist to MongoDB
     await saveInspection(record);
 
-    // 4. Respond — return the effectiveId the DB actually stored so Postman
-    //    can immediately use it in PATCH /api/triage/:id/override
+    // 4. Respond
     return res.status(201).json({
-      message: "Inspection complete",
-      inspection_id: effectiveId,   // filename in mock mode, UUID in real mode
-      batch_id: "single",
-      triage_band: mlResult.triage_band,
-      severity_score: mlResult.severity_score,
-      cnn_confidence: mlResult.cnn_confidence,
-      texture_variance: mlResult.texture_variance,
-      inference_ms: mlResult.inference_ms,
-      action: mlResult.action,
+      message:             "Inspection complete",
+      inspection_id:       stableId,
+      session_id:          sessionId,
+      batch_id:            "single",
+      triage_band:         mlResult.triage_band,
+      severity_score:      mlResult.severity_score,
+      cnn_confidence:      mlResult.cnn_confidence,
+      texture_variance:    mlResult.texture_variance,
+      inference_ms:        mlResult.inference_ms,
+      action:              mlResult.action,
       human_review_status: record.human_review_status,
-      _debug: process.env.NODE_ENV !== "production" ? {
-        hint: `PATCH /api/triage/${effectiveId}/override  body: { "batch_id": "single", "status": "Benign" | "Defect" }`,
-      } : undefined,
     });
   } catch (err) {
     console.error("[inspectSingle] Error:", err.message);
-    // Surface specific Python/network errors with a meaningful status
     const status = err.response?.status || 502;
     throw Object.assign(err, { statusCode: status });
   }
 }
 
 // ─── POST /api/inspect/batch ──────────────────────────────────────────────────
-/**
- * Accepts a .zip file of images.
- * Extracts to a temp directory, runs ML inference on each image
- * (in configurable parallel batches), aggregates results, and saves to DynamoDB.
- *
- * Expected multipart fields:
- *   file        — .zip file (required)
- *   aircraft_id — tail number string (optional)
- *   concurrency — max parallel inference calls (optional, default 3)
- */
 export async function inspectBatch(req, res) {
   if (!req.file) {
     return res.status(400).json({ error: "No ZIP file uploaded. Use field name 'file'." });
   }
 
-  const { aircraft_id: aircraftId = "TAIL-UNKNOWN" } = req.body;
-  const concurrency = Math.min(parseInt(req.body.concurrency, 10) || 3, 10); // Cap at 10
+  const { aircraft_id: aircraftId = "TAIL-UNKNOWN", session_id: sessionId } = req.body;
+
+  if (!sessionId) {
+    return res.status(400).json({
+      error: "Missing required field: session_id. Call POST /api/sessions first.",
+    });
+  }
+
+  const concurrency = Math.min(parseInt(req.body.concurrency, 10) || 3, 10);
   const batchId = uuidv4();
-  // Use a persistent folder under uploads/ so images can be served statically
-  // for thumbnail previews in the frontend. NOT cleaned up after response.
+  // Persistent folder so images are servable as thumbnails
   const extractDir = path.join(UPLOADS_DIR, "batches", batchId);
 
   try {
-    // 1. Extract ZIP to temp directory
+    // 1. Extract ZIP
     fs.mkdirSync(extractDir, { recursive: true });
     const zip = new AdmZip(req.file.path);
     zip.extractAllTo(extractDir, /* overwrite */ true);
 
-    // 2. Collect all valid image paths (recursive)
+    // 2. Collect valid image paths
     const allFiles = getAllFiles(extractDir);
     const imagePaths = allFiles.filter((f) => isValidImageFile(f));
 
     if (imagePaths.length === 0) {
-      cleanupDir(extractDir); // empty zip — safe to clean up
+      cleanupDir(extractDir);
       return res.status(400).json({
         error: "No valid images found in ZIP. Supported: .jpg, .jpeg, .png, .bmp, .tiff",
       });
     }
 
-    console.log(`[inspectBatch] batch_id=${batchId} | images=${imagePaths.length} | concurrency=${concurrency}`);
+    console.log(`[inspectBatch] session=${sessionId} batch=${batchId} | images=${imagePaths.length} | concurrency=${concurrency}`);
 
-    // 3. Process images in parallel batches
+    // 3. Process images in parallel chunks
     const results = [];
     const errors = [];
 
@@ -203,69 +184,58 @@ export async function inspectBatch(req, res) {
 
     // 4. Aggregate triage counts
     const counts = { GREEN: 0, YELLOW: 0, RED: 0 };
-    for (const r of results) {
-      counts[r.triage_band] = (counts[r.triage_band] || 0) + 1;
-    }
+    for (const r of results) counts[r.triage_band] = (counts[r.triage_band] || 0) + 1;
+
     const total = results.length;
     const summary = {
       total_images: total,
-      green_count: counts.GREEN,
+      green_count:  counts.GREEN,
       yellow_count: counts.YELLOW,
-      red_count: counts.RED,
-      auto_clear_pct: total > 0 ? parseFloat(((counts.GREEN / total) * 100).toFixed(1)) : 0,
-      human_review_pct:
-        total > 0
-          ? parseFloat((((counts.YELLOW + counts.RED) / total) * 100).toFixed(1))
-          : 0,
-      error_count: errors.length,
+      red_count:    counts.RED,
+      auto_clear_pct:   total > 0 ? parseFloat(((counts.GREEN / total) * 100).toFixed(1)) : 0,
+      human_review_pct: total > 0 ? parseFloat((((counts.YELLOW + counts.RED) / total) * 100).toFixed(1)) : 0,
+      error_count:  errors.length,
     };
 
-    // 5. Persist all results to DynamoDB (fire-and-forget style, non-blocking)
-    const savePromises = results.map((r) => {
-      const inspectionId = uuidv4();
-      return saveInspection({
-        batch_id: batchId,
-        inspection_id: inspectionId,
-        image_path: r.source_path || r.image_path,
-        triage_band: r.triage_band,
-        severity_score: r.severity_score,
-        cnn_confidence: r.cnn_confidence,
-        texture_variance: r.texture_variance,
-        aircraft_id: r.aircraft_id || aircraftId,
-        inference_ms: r.inference_ms,
+    // 5. Persist all results to MongoDB
+    const savePromises = results.map((r) =>
+      saveInspection({
+        session_id:          sessionId,
+        batch_id:            batchId,
+        image_path:          r.source_path || r.image_path,
+        triage_band:         r.triage_band,
+        severity_score:      r.severity_score,
+        cnn_confidence:      r.cnn_confidence,
+        texture_variance:    r.texture_variance,
+        aircraft_id:         r.aircraft_id || aircraftId,
+        inference_ms:        r.inference_ms,
         human_review_status: resolveReviewStatus(r.triage_band),
       }).catch((err) =>
-        console.error(`[DynamoDB] Failed to save inspection in batch ${batchId}:`, err.message)
-      );
-    });
+        console.error(`[MongoDB] Failed to save inspection in batch ${batchId}:`, err.message)
+      )
+    );
 
-    // Save batch summary record
-    savePromises.push(saveBatchSummary(batchId, summary, total));
     await Promise.allSettled(savePromises);
 
-    // 6. Batch images are kept in uploads/batches/{batchId}/ so the frontend
-    //    can fetch them as thumbnails via /uploads/batches/{batchId}/{filename}.
-    //    The ZIP upload itself (req.file) can be cleaned up immediately.
-    if (req.file?.path) {
-      fs.rm(req.file.path, { force: true }, () => {});
-    }
+    // 6. Delete the uploaded ZIP; keep extracted images for thumbnail serving
+    if (req.file?.path) fs.rm(req.file.path, { force: true }, () => {});
 
-    // 7. Respond with aggregated summary + per-image results
+    // 7. Respond
     return res.status(201).json({
-      message: "Batch inspection complete",
-      batch_id: batchId,
+      message:    "Batch inspection complete",
+      batch_id:   batchId,
+      session_id: sessionId,
       summary,
       results: results.map((r) => {
         const filename = path.basename(r.source_path || r.image_path);
         return {
-          image_path: filename,
-          // Served by Express static: GET /uploads/batches/{batchId}/{filename}
-          preview_url: `/uploads/batches/${batchId}/${filename}`,
-          triage_band: r.triage_band,
-          severity_score: r.severity_score,
-          cnn_confidence: r.cnn_confidence,
+          image_path:       filename,
+          preview_url:      `/uploads/batches/${batchId}/${filename}`,
+          triage_band:      r.triage_band,
+          severity_score:   r.severity_score,
+          cnn_confidence:   r.cnn_confidence,
           texture_variance: r.texture_variance,
-          inference_ms: r.inference_ms,
+          inference_ms:     r.inference_ms,
         };
       }),
       errors,
@@ -277,16 +247,13 @@ export async function inspectBatch(req, res) {
   }
 }
 
-// ─── Utility: Recursively collect all files ────────────────────────────────────
+// ─── Utility ──────────────────────────────────────────────────────────────────
 function getAllFiles(dirPath, fileList = []) {
   const entries = fs.readdirSync(dirPath, { withFileTypes: true });
   for (const entry of entries) {
     const fullPath = path.join(dirPath, entry.name);
-    if (entry.isDirectory()) {
-      getAllFiles(fullPath, fileList);
-    } else {
-      fileList.push(fullPath);
-    }
+    if (entry.isDirectory()) getAllFiles(fullPath, fileList);
+    else fileList.push(fullPath);
   }
   return fileList;
 }
