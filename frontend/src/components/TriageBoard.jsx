@@ -2,7 +2,7 @@ import { useRef, useState, useCallback } from 'react';
 import {
   UploadCloud, Image as ImageIcon, Archive, CheckCircle2,
   AlertTriangle, ShieldAlert, X, Loader2, Eye,
-  ThumbsUp, AlertOctagon, ChevronDown,
+  ThumbsUp, AlertOctagon, ChevronDown, PlusCircle, Hash,
 } from 'lucide-react';
 import { inspectSingle, inspectBatch, overrideTriage } from '../api';
 
@@ -68,11 +68,9 @@ function ReviewModal({ item, onClose, onDecision }) {
   async function decide(status) {
     setLoading(true);
     try {
-      // db_inspection_id is the actual key stored in the mock DB (bare filename).
-      // inspection_id may have a batchId:: prefix for React deduplication — do NOT use it here.
       const dbId = item.db_inspection_id || item.inspection_id;
       await overrideTriage(dbId, item.batch_id, status, note);
-      onDecision(item.inspection_id, status); // use the React key for state update
+      onDecision(item.inspection_id, status);
     } catch (err) {
       console.error('Override failed:', err);
       alert(`Override failed: ${err?.response?.data?.error || err.message}`);
@@ -84,8 +82,6 @@ function ReviewModal({ item, onClose, onDecision }) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm">
       <div className="bg-white rounded-2xl shadow-xl w-full max-w-lg border border-slate-200 overflow-hidden">
-
-        {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100">
           <div>
             <h2 className="text-base font-semibold text-slate-800">Mechanic Review</h2>
@@ -98,60 +94,46 @@ function ReviewModal({ item, onClose, onDecision }) {
           </button>
         </div>
 
-        {/* Image */}
         <div className="bg-slate-100 flex items-center justify-center h-48">
           {item.previewUrl ? (
             <img src={item.previewUrl} alt="Surface patch" className="h-full w-full object-cover" />
           ) : (
-            <div className="flex flex-col items-center gap-2 text-slate-400">
-              <ImageIcon size={36} />
-              <span className="text-xs">Preview unavailable</span>
-            </div>
+            <ImageIcon size={40} className="text-slate-300" />
           )}
         </div>
 
-        {/* AI Metrics */}
         <div className="px-6 py-4 space-y-3 border-b border-slate-100">
-          <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">AI Analysis</p>
-          <MetricBar label="CNN Defect Confidence" value={item.cnn_confidence} max={1} color="bg-blue-500" />
-          <MetricBar label="Texture Variance" value={item.texture_variance} max={1} color="bg-amber-400" />
-          <MetricBar label="FIS Severity Score" value={item.severity_score} max={100} color="bg-red-400" />
-          <div className="flex items-center gap-2 pt-1">
-            <span className="badge-yellow"><AlertTriangle size={10} /> YELLOW — Ambiguous</span>
-            <span className="text-xs text-slate-500">Awaiting mechanic judgement</span>
-          </div>
+          <MetricBar label="CNN Confidence"   value={item.cnn_confidence}   max={1}   color="bg-blue-500" />
+          <MetricBar label="Texture Variance" value={item.texture_variance} max={1}   color="bg-amber-500" />
+          <MetricBar label="Severity Score"   value={item.severity_score}   max={100} color="bg-red-400" />
         </div>
 
-        {/* Reviewer note */}
-        <div className="px-6 pt-4">
-          <label className="text-xs font-medium text-slate-600 block mb-1">
-            Reviewer Note <span className="text-slate-400">(optional)</span>
-          </label>
-          <input
-            type="text"
-            placeholder="e.g. hairline scratch on fuselage rib 3"
+        <div className="px-6 py-3 border-b border-slate-100">
+          <label className="text-xs font-medium text-slate-600 block mb-1">Reviewer Note (optional)</label>
+          <textarea
+            rows={2}
+            className="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 resize-none focus:outline-none focus:ring-2 focus:ring-blue-500"
+            placeholder="Describe the surface anomaly…"
             value={note}
             onChange={e => setNote(e.target.value)}
-            className="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-200"
           />
         </div>
 
-        {/* Actions */}
-        <div className="flex gap-3 px-6 py-5">
+        <div className="px-6 py-4 flex gap-3">
           <button
             onClick={() => decide('Benign')}
             disabled={loading}
-            className="btn-success flex-1"
+            className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-green-600 hover:bg-green-700 text-white text-sm font-semibold transition-colors disabled:opacity-50"
           >
-            {loading ? <Loader2 size={15} className="animate-spin" /> : <ThumbsUp size={15} />}
-            Mark as Benign Scratch
+            {loading ? <Loader2 size={14} className="animate-spin" /> : <ThumbsUp size={14} />}
+            Mark Benign
           </button>
           <button
             onClick={() => decide('Defect')}
             disabled={loading}
-            className="btn-danger flex-1"
+            className="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-sm font-semibold transition-colors disabled:opacity-50"
           >
-            {loading ? <Loader2 size={15} className="animate-spin" /> : <AlertOctagon size={15} />}
+            {loading ? <Loader2 size={14} className="animate-spin" /> : <AlertOctagon size={14} />}
             Escalate to Defect
           </button>
         </div>
@@ -163,7 +145,7 @@ function ReviewModal({ item, onClose, onDecision }) {
 // ─── Thumbnail Card ───────────────────────────────────────────────────────────
 
 function ThumbnailCard({ item, column, onClickYellow }) {
-  const isYellow = column.id === 'YELLOW';
+  const isYellow   = column.id === 'YELLOW';
   const isReviewed = item.human_review_status !== 'Pending';
 
   return (
@@ -175,7 +157,6 @@ function ThumbnailCard({ item, column, onClickYellow }) {
       ].join(' ')}
       onClick={isYellow && !isReviewed ? () => onClickYellow(item) : undefined}
     >
-      {/* Thumbnail */}
       <div className="bg-slate-100 h-28 flex items-center justify-center relative">
         {item.previewUrl ? (
           <img src={item.previewUrl} alt="" className="h-full w-full object-cover" />
@@ -198,9 +179,10 @@ function ThumbnailCard({ item, column, onClickYellow }) {
         )}
       </div>
 
-      {/* Info */}
       <div className="px-2.5 py-2 space-y-1">
-        <p className="text-[11px] font-mono text-slate-700 truncate">{item.inspection_id}</p>
+        <p className="text-[11px] font-mono text-slate-700 truncate">
+          {item.display_name || item.inspection_id}
+        </p>
         <div className="flex items-center justify-between">
           <span className="text-[10px] text-slate-400">
             Score <span className="font-semibold text-slate-600">{item.severity_score?.toFixed(1)}</span>
@@ -227,7 +209,6 @@ function KanbanColumn({ column, items, onClickYellow }) {
 
   return (
     <div className="flex flex-col rounded-xl border border-slate-200 shadow-sm overflow-hidden">
-      {/* Column header */}
       <div
         className={`flex items-center justify-between px-4 py-3 border-b ${column.headerClass} cursor-pointer`}
         onClick={() => setCollapsed(v => !v)}
@@ -245,7 +226,6 @@ function KanbanColumn({ column, items, onClickYellow }) {
         </div>
       </div>
 
-      {/* Cards grid */}
       {!collapsed && (
         <div className="bg-slate-50 p-3 flex-1 min-h-[12rem]">
           {items.length === 0 ? (
@@ -273,67 +253,65 @@ function KanbanColumn({ column, items, onClickYellow }) {
 
 // ─── Upload Zone ──────────────────────────────────────────────────────────────
 
-function UploadZone({ onResults, loading, setLoading }) {
+function UploadZone({ onResults, loading, setLoading, sessionId }) {
   const [dragActive, setDragActive] = useState(false);
-  const [progress, setProgress] = useState(0);
-  const [mode, setMode] = useState('single'); // 'single' | 'batch'
+  const [progress, setProgress]     = useState(0);
+  const [mode, setMode]             = useState('single');
   const inputRef = useRef(null);
 
   const handleFiles = useCallback(async (files) => {
     if (!files.length) return;
-    const file = files[0];
+    if (!sessionId) {
+      alert('No active session. Please click "Create Session" first.');
+      return;
+    }
+
+    const file  = files[0];
     const isZip = file.name.endsWith('.zip');
 
     setLoading(true);
     setProgress(0);
-
-    // Reset the file input IMMEDIATELY so the same file can be re-selected
-    // from the dialog on the next upload without the browser swallowing the event.
     if (inputRef.current) inputRef.current.value = '';
 
     const fd = new FormData();
     fd.append('file', file);
+    fd.append('session_id', sessionId);
 
-    const onProgress = (e) => {
-      if (e.total) setProgress(Math.round((e.loaded / e.total) * 100));
-    };
+    const onProgress = (e) => { if (e.total) setProgress(Math.round((e.loaded / e.total) * 100)); };
 
     try {
       let data;
       if (isZip) {
         data = await inspectBatch(fd, onProgress);
-        // Prefix inspection_id with batchId so the same ZIP can be re-uploaded
-        // without colliding with the previous run's Map keys in the board.
         const items = (data.results || []).map((r, i) => ({
-          // inspection_id: unique React key (batchId::filename) for deduplication
-          inspection_id: `${data.batch_id}::${r.image_path || i}`,
-          // db_inspection_id: the key the mock DB actually stored (bare filename)
-          // This is what PATCH /api/triage/:id/override must receive.
+          inspection_id:    `${data.batch_id}::${r.image_path || i}`,
           db_inspection_id: r.image_path || `batch-${i}`,
-          batch_id: data.batch_id,
-          triage_band: r.triage_band,
-          severity_score: r.severity_score,
-          cnn_confidence: r.cnn_confidence,
+          batch_id:         data.batch_id,
+          session_id:       sessionId,
+          triage_band:      r.triage_band,
+          severity_score:   r.severity_score,
+          cnn_confidence:   r.cnn_confidence,
           texture_variance: r.texture_variance,
           human_review_status: r.triage_band === 'GREEN' ? 'Benign' : r.triage_band === 'RED' ? 'Defect' : 'Pending',
-          previewUrl: r.preview_url || null,
+          previewUrl:   r.preview_url || null,
           display_name: r.image_path,
         }));
         onResults(items);
       } else {
         data = await inspectSingle(fd, onProgress);
-        const item = {
-          inspection_id: data.inspection_id,
-          batch_id: data.batch_id || 'single',
-          triage_band: data.triage_band,
-          severity_score: data.severity_score,
-          cnn_confidence: data.cnn_confidence,
+        onResults([{
+          inspection_id:    data.inspection_id,
+          db_inspection_id: data.inspection_id,
+          batch_id:         data.batch_id || 'single',
+          session_id:       sessionId,
+          triage_band:      data.triage_band,
+          severity_score:   data.severity_score,
+          cnn_confidence:   data.cnn_confidence,
           texture_variance: data.texture_variance,
           human_review_status: data.human_review_status,
-          previewUrl: URL.createObjectURL(file),
+          previewUrl:   URL.createObjectURL(file),
           display_name: file.name,
-        };
-        onResults([item]);
+        }]);
       }
     } catch (err) {
       console.error(err);
@@ -342,26 +320,16 @@ function UploadZone({ onResults, loading, setLoading }) {
       setLoading(false);
       setProgress(0);
     }
-  }, [onResults, setLoading]);
+  }, [onResults, setLoading, sessionId]);
 
-  const onDrop = (e) => {
-    e.preventDefault();
-    setDragActive(false);
-    handleFiles([...e.dataTransfer.files]);
-  };
-
-  const onDragOver = (e) => { e.preventDefault(); setDragActive(true); };
-  const onDragLeave = () => setDragActive(false);
-  const onInputChange = (e) => {
-    handleFiles([...e.target.files]);
-    // Note: input value is reset inside handleFiles immediately after reading files
-  };
-
+  const onDrop      = (e) => { e.preventDefault(); setDragActive(false); handleFiles([...e.dataTransfer.files]); };
+  const onDragOver  = (e) => { e.preventDefault(); setDragActive(true); };
+  const onDragLeave = ()  => setDragActive(false);
+  const onInputChange = (e) => handleFiles([...e.target.files]);
   const accept = mode === 'batch' ? '.zip' : '.jpg,.jpeg,.png,.bmp,.tiff';
 
   return (
     <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-sm space-y-4">
-      {/* Mode toggle */}
       <div className="flex items-center gap-3">
         <p className="text-sm font-medium text-slate-700">Upload Mode:</p>
         <div className="flex rounded-lg border border-slate-200 overflow-hidden text-sm">
@@ -381,23 +349,19 @@ function UploadZone({ onResults, loading, setLoading }) {
         </div>
       </div>
 
-      {/* Drop zone */}
       <div
-        className={`drop-zone h-40 ${dragActive ? 'active' : ''}`}
+        className={`drop-zone h-40 ${dragActive ? 'active' : ''} ${!sessionId ? 'opacity-50 cursor-not-allowed' : ''}`}
         onDrop={onDrop}
         onDragOver={onDragOver}
         onDragLeave={onDragLeave}
-        onClick={() => !loading && inputRef.current?.click()}
+        onClick={() => sessionId && !loading && inputRef.current?.click()}
       >
         {loading ? (
           <div className="flex flex-col items-center gap-3">
             <Loader2 size={32} className="text-blue-500 animate-spin" />
             <p className="text-sm font-medium text-slate-600">Running ML Pipeline…</p>
             <div className="w-48 h-1.5 bg-slate-200 rounded-full overflow-hidden">
-              <div
-                className="h-1.5 bg-blue-500 rounded-full transition-all duration-300"
-                style={{ width: `${progress || 10}%` }}
-              />
+              <div className="h-1.5 bg-blue-500 rounded-full transition-all" style={{ width: `${progress}%` }} />
             </div>
             <p className="text-xs text-slate-400">{progress > 0 ? `${progress}% uploaded` : 'Processing…'}</p>
           </div>
@@ -406,8 +370,10 @@ function UploadZone({ onResults, loading, setLoading }) {
             <UploadCloud size={36} className="text-slate-400" />
             <div className="text-center">
               <p className="text-sm font-medium text-slate-600">
-                Drop {mode === 'batch' ? 'a .zip file' : 'an image'} here, or{' '}
-                <span className="text-blue-600 underline underline-offset-2">browse</span>
+                {!sessionId
+                  ? 'Create a session to start uploading'
+                  : <>Drop {mode === 'batch' ? 'a .zip file' : 'an image'} here, or <span className="text-blue-600 underline underline-offset-2">browse</span></>
+                }
               </p>
               <p className="text-xs text-slate-400 mt-0.5">
                 {mode === 'batch'
@@ -419,87 +385,87 @@ function UploadZone({ onResults, loading, setLoading }) {
         )}
       </div>
 
-      <input
-        ref={inputRef}
-        type="file"
-        accept={accept}
-        className="hidden"
-        onChange={onInputChange}
-      />
+      <input ref={inputRef} type="file" accept={accept} className="hidden" onChange={onInputChange} />
     </div>
   );
 }
 
 // ─── Main Triage Board Page ───────────────────────────────────────────────────
+//
+// All session/items state is owned by App.jsx and passed down as props.
+// TriageBoard only manages its own ephemeral UI state (modal open/close, loading).
 
-export default function TriageBoard() {
-  const [items, setItems]       = useState([]);
-  const [loading, setLoading]   = useState(false);
+export default function TriageBoard({
+  session,
+  creatingSession,
+  onCreateSession,
+  items,
+  onAddItems,
+  onDecision,
+}) {
+  const [loading, setLoading]     = useState(false);
   const [modalItem, setModalItem] = useState(null);
 
-  function addResults(newItems) {
-    setItems(prev => {
-      // Merge: deduplicate by inspection_id
-      const map = new Map(prev.map(i => [i.inspection_id, i]));
-      newItems.forEach(i => map.set(i.inspection_id, i));
-      return [...map.values()];
-    });
-  }
-
-  function handleDecision(inspectionId, newStatus) {
-    setItems(prev =>
-      prev.map(i =>
-        i.inspection_id === inspectionId
-          ? { ...i, human_review_status: newStatus }
-          : i
-      )
-    );
+  function handleDecisionAndClose(inspectionId, newStatus) {
+    onDecision(inspectionId, newStatus); // bubbles up to App.jsx
     setModalItem(null);
   }
 
-  const byBand = (band) => items.filter(i => i.triage_band === band);
-
+  const byBand         = (band) => items.filter(i => i.triage_band === band);
   const totalInspected = items.length;
-  const greenCount  = byBand('GREEN').length;
-  const yellowCount = byBand('YELLOW').length;
-  const redCount    = byBand('RED').length;
+  const greenCount     = byBand('GREEN').length;
+  const yellowCount    = byBand('YELLOW').length;
+  const redCount       = byBand('RED').length;
 
   return (
     <div className="space-y-6">
-      {/* Page title */}
-      <div>
-        <h1 className="text-xl font-bold text-slate-800">Inspection Triage</h1>
-        <p className="text-sm text-slate-500 mt-0.5">
-          Upload aircraft surface patches to run the CNN + Fuzzy Inference pipeline
-        </p>
+      {/* Page header + session controls */}
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h1 className="text-xl font-bold text-slate-800">Inspection Triage</h1>
+          <p className="text-sm text-slate-500 mt-0.5">
+            Upload aircraft surface patches to run the CNN + Fuzzy Inference pipeline
+          </p>
+        </div>
+
+        <div className="flex items-center gap-3">
+          {session && (
+            <div className="flex items-center gap-2 bg-blue-50 border border-blue-200 rounded-lg px-3 py-1.5">
+              <Hash size={13} className="text-blue-500" />
+              <span className="text-xs font-semibold text-blue-700">{session.label}</span>
+            </div>
+          )}
+          <button
+            onClick={onCreateSession}
+            disabled={creatingSession}
+            className="flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold transition-colors disabled:opacity-50 shadow-sm"
+          >
+            {creatingSession ? <Loader2 size={14} className="animate-spin" /> : <PlusCircle size={14} />}
+            {session ? 'New Session' : 'Create Session'}
+          </button>
+        </div>
       </div>
 
-      {/* Upload zone */}
-      <UploadZone onResults={addResults} loading={loading} setLoading={setLoading} />
+      <UploadZone
+        onResults={onAddItems}
+        loading={loading}
+        setLoading={setLoading}
+        sessionId={session?.session_id}
+      />
 
-      {/* Session summary bar */}
       {totalInspected > 0 && (
         <div className="bg-white border border-slate-200 rounded-xl px-5 py-3 shadow-sm flex flex-wrap items-center gap-6">
           <div className="text-sm text-slate-500">
-            Session: <span className="font-semibold text-slate-800">{totalInspected}</span> inspected
+            {session?.label || 'Session'}: <span className="font-semibold text-slate-800">{totalInspected}</span> inspected
           </div>
-          <div className="flex items-center gap-1.5">
-            <span className="badge-green"><CheckCircle2 size={10} /> {greenCount} Auto-cleared</span>
-          </div>
-          <div className="flex items-center gap-1.5">
-            <span className="badge-yellow"><AlertTriangle size={10} /> {yellowCount} Pending review</span>
-          </div>
-          <div className="flex items-center gap-1.5">
-            <span className="badge-red"><ShieldAlert size={10} /> {redCount} Critical</span>
-          </div>
+          <span className="badge-green"><CheckCircle2 size={10} /> {greenCount} Auto-cleared</span>
+          <span className="badge-yellow"><AlertTriangle size={10} /> {yellowCount} Pending review</span>
+          <span className="badge-red"><ShieldAlert size={10} /> {redCount} Critical</span>
         </div>
       )}
 
-      {/* Kanban board */}
       <div>
-        <h2 className="text-sm font-semibold text-slate-600 uppercase tracking-wider mb-3">
-          Triage Board
-        </h2>
+        <h2 className="text-sm font-semibold text-slate-600 uppercase tracking-wider mb-3">Triage Board</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {COLUMNS.map(col => (
             <KanbanColumn
@@ -512,12 +478,11 @@ export default function TriageBoard() {
         </div>
       </div>
 
-      {/* Human-in-loop modal */}
       {modalItem && (
         <ReviewModal
           item={modalItem}
           onClose={() => setModalItem(null)}
-          onDecision={handleDecision}
+          onDecision={handleDecisionAndClose}
         />
       )}
     </div>
