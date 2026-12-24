@@ -1,4 +1,4 @@
-﻿"""
+"""
 tests/test_aircraft_dataset.py
 Benchmark verification tests for the Amni Anuar Aircraft Defect Dataset.
 Validates dataset loading, MobileNetV3 inference, FIS triage behavior,
@@ -18,9 +18,9 @@ import pytest
 
 from fuzzy.fis_config import build_fis, triage_label
 
-AIRCRAFT_DIR = Path("data/aircraft_dataset/stratified/test")
-MODEL_PATH = Path("models/checkpoints/mobilenetv3_aircraft.onnx")
-REPORT_PATH = Path("results_aircraft/metrics_report.json")
+AIRCRAFT_DIR = PROJECT_ROOT / "data" / "aircraft_dataset" / "stratified" / "test"
+MODEL_PATH = PROJECT_ROOT / "ml" / "models" / "checkpoints" / "mobilenetv3_aircraft.onnx"
+REPORT_PATH = PROJECT_ROOT / "results" / "aircraft" / "metrics_report.json"
 
 
 class TestAircraftDatasetBenchmarks:

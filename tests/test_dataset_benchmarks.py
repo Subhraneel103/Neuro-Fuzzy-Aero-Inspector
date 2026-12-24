@@ -17,7 +17,7 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 TEST_DIR = PROJECT_ROOT / "data" / "splits" / "test"
-MODEL_PATH = PROJECT_ROOT / "models" / "checkpoints" / "mobilenetv3_aero.onnx"
+MODEL_PATH = PROJECT_ROOT / "ml" / "models" / "checkpoints" / "mobilenetv3_aero.onnx"
 LABELS_PATH = TEST_DIR / "labels.json"
 
 

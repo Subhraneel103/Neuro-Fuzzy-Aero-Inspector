@@ -143,7 +143,7 @@ async function runViaHttp(imagePath, aircraftId = "TAIL-UNKNOWN") {
  */
 function runViaProcess(imagePath) {
   return new Promise((resolve, reject) => {
-    const args = ["pipeline/inference.py", "--image", imagePath, "--no-overlay"];
+    const args = ["ml/pipeline/inference.py", "--image", imagePath, "--no-overlay"];
     const proc = spawn(PYTHON_EXEC, args, {
       cwd: PROJECT_ROOT,
       env: { ...process.env },

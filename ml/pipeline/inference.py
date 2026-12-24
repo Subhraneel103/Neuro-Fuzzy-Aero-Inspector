@@ -29,7 +29,7 @@ IMG_SIZE = (224, 224)
 IMAGENET_MEAN = np.array([0.485, 0.456, 0.406], dtype=np.float32)
 IMAGENET_STD = np.array([0.229, 0.224, 0.225], dtype=np.float32)
 
-DEFAULT_MODEL_PATH = "models/checkpoints/mobilenetv3_aircraft.onnx"
+DEFAULT_MODEL_PATH = str(PROJECT_ROOT / "models" / "checkpoints" / "mobilenetv3_aircraft.onnx")
 DEFAULT_TEXTURE_SCALE = 150.0
 GREEN_THRESHOLD = 30.0
 RED_THRESHOLD = 70.0

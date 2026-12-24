@@ -1,4 +1,37 @@
+# Ignore Python virtual environments & caches
+.venv/
 /.env
-.pytest_cache
-scripts
 __pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment variables (keep *.example templates)
+.env.local
+backend/.env
+backend/.env.local
+
+# Node.js dependencies & build outputs
+node_modules/
+frontend/dist/
+frontend/dist-ssr/
+*.log
+npm-debug.log*
+
+# Runtime uploaded images (keep folder via .gitkeep)
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Local utility scripts
+scripts/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo

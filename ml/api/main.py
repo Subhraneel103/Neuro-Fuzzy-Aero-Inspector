@@ -31,10 +31,11 @@ from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
-# Ensure project root is in sys.path
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
-if str(PROJECT_ROOT) not in sys.path:
-    sys.path.insert(0, str(PROJECT_ROOT))
+# Ensure ml/ root is in sys.path (and keep project root for .env/results)
+ML_ROOT = Path(__file__).resolve().parent.parent
+PROJECT_ROOT = ML_ROOT.parent
+if str(ML_ROOT) not in sys.path:
+    sys.path.insert(0, str(ML_ROOT))
 
 # Load .env from project root so ONNX_MODEL_PATH (and others) can be set there
 try:
@@ -79,9 +80,14 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Model path: prefer ONNX_MODEL_PATH env var, fall back to mobilenetv3_aircraft.onnx
-_default_onnx = str(PROJECT_ROOT / "models" / "checkpoints" / "mobilenetv3_aircraft.onnx")
-DEFAULT_MODEL_PATH = os.environ.get("ONNX_MODEL_PATH", _default_onnx)
+# Model path: prefer ONNX_MODEL_PATH env var, fall back to ml/models/checkpoints/mobilenetv3_aircraft.onnx
+_default_onnx = str(ML_ROOT / "models" / "checkpoints" / "mobilenetv3_aircraft.onnx")
+_env_onnx = os.environ.get("ONNX_MODEL_PATH")
+if _env_onnx:
+    _env_path = Path(_env_onnx)
+    DEFAULT_MODEL_PATH = str(_env_path if _env_path.is_absolute() or _env_path.exists() else (ML_ROOT / _env_path))
+else:
+    DEFAULT_MODEL_PATH = _default_onnx
 log.info(f"[model] Using ONNX model: {DEFAULT_MODEL_PATH}")
 
 # Cache FIS system simulation
@@ -287,10 +293,12 @@ async def inspect_surface_image(
 @app.get("/metrics/summary", tags=["Validation"])
 def get_metrics_summary():
     """Returns the latest baseline vs. hybrid metrics comparison if generated."""
-    report_file = PROJECT_ROOT / "results" / "metrics_report.json"
+    report_file = PROJECT_ROOT / "results" / "aircraft" / "metrics_report.json"
+    if not report_file.exists():
+        report_file = PROJECT_ROOT / "results" / "neu" / "metrics_report.json"
     if not report_file.exists():
         return {
-            "message": "Metrics report not yet generated. Run `python pipeline/metrics.py` on your test dataset.",
+            "message": "Metrics report not yet generated. Run `python ml/pipeline/metrics.py` on your test dataset.",
             "report_path": str(report_file),
             "generated": False,
         }

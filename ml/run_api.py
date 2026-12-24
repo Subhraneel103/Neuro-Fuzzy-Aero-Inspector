@@ -1,13 +1,20 @@
 """
-run_api.py
+ml/run_api.py
 Launcher script to run the Neuro-Fuzzy Aero-Inspector FastAPI backend with Uvicorn.
 
 Usage:
-  python run_api.py
-  python run_api.py --port 8080 --host 127.0.0.1
+  python ml/run_api.py
+  python ml/run_api.py --port 8080 --host 127.0.0.1
 """
 
 import argparse
+import sys
+from pathlib import Path
+
+ML_ROOT = Path(__file__).resolve().parent
+if str(ML_ROOT) not in sys.path:
+    sys.path.insert(0, str(ML_ROOT))
+
 import uvicorn
 
 if __name__ == "__main__":
@@ -21,5 +28,4 @@ if __name__ == "__main__":
     print(f"📖 Interactive Swagger API Documentation: http://localhost:{args.port}/docs")
     print(f"📑 Redoc Documentation: http://localhost:{args.port}/redoc\n")
 
-    uvicorn.run("api.main:app", host=args.host, port=args.port, reload=args.reload)
-
+    uvicorn.run("api.main:app", host=args.host, port=args.port, reload=args.reload, app_dir=str(ML_ROOT))

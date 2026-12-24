@@ -56,7 +56,7 @@ def smooth_image_bgr():
 @pytest.fixture(scope="session")
 def onnx_model_path():
     """Return path to ONNX model. Skip test if not found."""
-    path = Path("models/checkpoints/mobilenetv3_aero.onnx")
+    path = Path(__file__).resolve().parent.parent / "ml" / "models" / "checkpoints" / "mobilenetv3_aero.onnx"
     if not path.exists():
         pytest.skip(
             "ONNX model not found. Run: python models/export_dummy_onnx.py"
@@ -592,7 +592,7 @@ class TestLambdaHandlerMock:
             # We can't import "aws.lambda.handler" directly (lambda is a keyword)
             import importlib.util
             spec = importlib.util.spec_from_file_location(
-                "handler", "aws/lambda/handler.py"
+                "handler", "deploy/aws/lambda/handler.py"
             )
             handler_module = importlib.util.module_from_spec(spec)
             spec.loader.exec_module(handler_module)

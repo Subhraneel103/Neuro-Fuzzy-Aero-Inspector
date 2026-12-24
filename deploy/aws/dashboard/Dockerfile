@@ -20,8 +20,8 @@ COPY aws/dashboard/requirements.txt requirements.txt
 RUN pip install --no-cache-dir -r requirements.txt
 
 # Copy source files needed by the dashboard
-COPY fuzzy/ ./fuzzy/
-COPY pipeline/ ./pipeline/
+COPY ml/fuzzy/ ./fuzzy/
+COPY ml/pipeline/ ./pipeline/
 COPY aws/dashboard/streamlit_app.py ./streamlit_app.py
 
 # Streamlit config: disable auth prompt and set port

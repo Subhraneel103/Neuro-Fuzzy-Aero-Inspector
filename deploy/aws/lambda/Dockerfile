@@ -15,8 +15,8 @@ COPY aws/lambda/requirements.txt /tmp/requirements.txt
 RUN pip install --no-cache-dir -r /tmp/requirements.txt
 
 # Copy project source
-COPY fuzzy/ ${LAMBDA_TASK_ROOT}/fuzzy/
-COPY pipeline/ ${LAMBDA_TASK_ROOT}/pipeline/
+COPY ml/fuzzy/ ${LAMBDA_TASK_ROOT}/fuzzy/
+COPY ml/pipeline/ ${LAMBDA_TASK_ROOT}/pipeline/
 COPY aws/lambda/handler.py ${LAMBDA_TASK_ROOT}/handler.py
 
 # Lambda handler entrypoint
